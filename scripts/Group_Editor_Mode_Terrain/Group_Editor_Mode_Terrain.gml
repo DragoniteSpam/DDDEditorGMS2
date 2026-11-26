@@ -56,11 +56,31 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         }
     }
     
-    self.EditModeTexture = function(position) {
+    self.EditModeTexture = function(position, dir) {
+        static u_texture_data = shader_get_uniform(shd_terrain_paint_texture, "u_texture_data");
+        shader_set(shd_terrain_paint_texture);
+        
+        var sprite = Stuff.terrain.texture_image;
+        
+        var u = Settings.terrain.tile_brush_x / sprite_get_width(sprite);
+        var v = Settings.terrain.tile_brush_y / sprite_get_height(sprite);
+        
         var color_code = self.GetTextureColorCode();
         self.terrain.texture.SetBrush(self.brush_sprites[Settings.terrain.tile_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE)
-        self.terrain.texture.SetShader(shd_terrain_paint_texture)
-        self.terrain.texture.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, color_code, 1);
+        self.terrain.texture.SetShader(shd_terrain_paint_texture);
+        gpu_set_blendenable(false);
+        
+        if (dir > 0) {
+            shader_set_uniform_f(u_texture_data, u, v, 0, 0);
+            gpu_set_colourwriteenable(true, true, false, false);
+        } else {
+            shader_set_uniform_f(u_texture_data, 0, 0, u, v);
+            gpu_set_colourwriteenable(false, false, true, true);
+        }
+        
+        self.terrain.texture.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, c_white, 1);
+        gpu_set_blendenable(true);
+        gpu_set_colourwriteenable(true, true, true, true);
     };
     
     self.EditModeColor = function(position) {
@@ -83,7 +103,7 @@ function EditorModeTerrain() : EditorModeBase() constructor {
             if (Controller.mouse_left) {
                 switch (Settings.terrain.mode) {
                     case TerrainModes.Z: self.EditModeZ(self.cursor_position, 1); break;
-                    case TerrainModes.TEXTURE: self.EditModeTexture(self.cursor_position); break;
+                    case TerrainModes.TEXTURE: self.EditModeTexture(self.cursor_position, 1); break;
                     case TerrainModes.COLOR: self.EditModeColor(self.cursor_position); break;
                 }
             }
@@ -91,7 +111,7 @@ function EditorModeTerrain() : EditorModeBase() constructor {
             if (Controller.mouse_right) {
                 switch (Settings.terrain.mode) {
                     case TerrainModes.Z: self.EditModeZ(self.cursor_position, -1); break;
-                    case TerrainModes.TEXTURE: self.EditModeTexture(self.cursor_position); break;
+                    case TerrainModes.TEXTURE: self.EditModeTexture(self.cursor_position, -1); break;
                     case TerrainModes.COLOR: self.EditModeColor(self.cursor_position); break;
                 }
             }

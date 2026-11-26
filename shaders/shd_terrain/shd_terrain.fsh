@@ -126,7 +126,7 @@ void main() {
     if (u_OptViewData == DATA_DIFFUSE) {
         vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
         vec4 textureSamplerUV = texture2D(u_TexLookup, worldTextureUV);
-        vec4 sampled = texture2D(gm_BaseTexture, textureSamplerUV.rg + v_Texcoord);
+        vec4 sampled = texture2D(gm_BaseTexture, textureSamplerUV.rg/* + v_Texcoord*/);
         vec4 color = vec4(texture2D(u_TexColor, worldTextureUV).rgb, 1) * sampled;
         
         vec3 accumulatedColor = u_LightAmbientColor + (max(0.0, NdotL) + max(0.0, NdotLSecondary));
@@ -136,6 +136,7 @@ void main() {
         WaterFog(color);
         
         gl_FragColor = color;
+            gl_FragColor = sampled;
     } else if (u_OptViewData == DATA_POSITION) {
         gl_FragColor = vec4(v_WorldPosition.xyz / vec3(u_TerrainSizeF, 256), 1);
     } else if (u_OptViewData == DATA_NORMAL) {

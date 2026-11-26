@@ -54,6 +54,8 @@ function Terrain(w, h) constructor {
         
         shader_set(shd_terrain);
         
+        var main_texture = Stuff.terrain.texture_image;
+        
         shader_set_uniform_f(u_terrain_size, self.w, self.h);
         texture_set_stage_vs(samp_heightmap, surface_get_texture(self.height.surface));// color stuff
         texture_set_stage(samp_tex_color, surface_get_texture(self.color.surface));
@@ -90,7 +92,7 @@ function Terrain(w, h) constructor {
                     var cy = yy * TERRAIN_INTERNAL_CHUNK_SIZE;
                     
                     shader_set_uniform_f(u_world_offset, cx, cy);
-                    vertex_submit(patch, pr_trianglelist, -1);
+                    vertex_submit(patch, pr_trianglelist, sprite_get_texture(main_texture, 0));
                     stats.chunks[lod_level]++;
                     stats.triangles += vertices;
                 }
@@ -123,7 +125,7 @@ function Terrain(w, h) constructor {
                     }
                     
                     shader_set_uniform_f(u_world_offset, xx, yy);
-                    vertex_submit(patches[lod_level], pr_trianglelist, -1);
+                    vertex_submit(patches[lod_level], pr_trianglelist, sprite_get_texture(main_texture, 0));
                     stats.chunks[lod_level]++;
                     stats.triangles += vertex_get_number(patches[lod_level]);
                     
