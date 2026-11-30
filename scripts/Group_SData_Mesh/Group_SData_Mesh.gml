@@ -372,6 +372,12 @@ function DataMesh(source) : SData(source) constructor {
                 case MeshCollisionShapes.TRIMESH:
                     break;
             }
+            var n = array_length(shape.metadata);
+            buffer_write(buffer, buffer_u32, n);
+            for (var j = 0; j < n; j++) {
+                buffer_write(buffer, buffer_string, shape.metadata[j].name);
+                buffer_write(buffer, buffer_string, shape.metadata[j].text);
+            }
         }
         
         var terrain_data_etc = self.terrain_data;
@@ -511,6 +517,9 @@ function MeshCollisionShape() constructor {
     self.position = new Vector3(0, 0, 0);
     self.flags = 0xffffffff;
     self.type = -1;
+    
+    // this is just an array of { name:string, data:string }
+    self.metadata = [];
 }
 
 function MeshCollisionShapeBox() : MeshCollisionShape() constructor {

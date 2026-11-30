@@ -5,6 +5,7 @@ function penguin_load(filename, vertex_format, freeze = true) {
     
     static VERSION_PRERELEASE           = 0;
     static VERSION_INITIAL_RELEASE      = 1;
+    static VERSION_SHAPE_METADATA       = 2;
     
     var mesh_cache = { };
     var buffer = -1;
@@ -170,6 +171,15 @@ function penguin_load(filename, vertex_format, freeze = true) {
                         shape.position.y = buffer_read(buffer, buffer_f32);
                         shape.position.z = buffer_read(buffer, buffer_f32);
                         break;
+                }
+                
+                if (version >= VERSION_SHAPE_METADATA) {
+                    var metadata_count = buffer_read(buffer, buffer_u32);
+                    repeat (metadata_count) {
+                        var name = buffer_read(buffer, buffer_string);
+                        var text = buffer_read(buffer, buffer_string);
+                        array_push(shape.metadata, { name, text });
+                    }
                 }
                 
                 shape.name = shape_name;
