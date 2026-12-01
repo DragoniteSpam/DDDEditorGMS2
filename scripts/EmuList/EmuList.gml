@@ -25,6 +25,7 @@ function EmuList(x, y, w, h, text, element_height, content_slots, callback) : Em
     
     self.sprite_help = spr_emu_help;
     self.sprite_arrows = spr_emu_scroll_arrow;
+    self.draw_scroll_bar = true;
     
     self._index = 0;
     self._index_last = -1;
@@ -36,6 +37,11 @@ function EmuList(x, y, w, h, text, element_height, content_slots, callback) : Em
     self._surface = -1;
     self.entries = ds_list_create();
     self._dragging = false;
+    
+    static SetScrollBar = function(draw_scroll_bar) {
+        self.draw_scroll_bar = draw_scroll_bar;
+        return self;
+    };
     
     static ForEachSelection = function(f) {
         var names = variable_struct_get_names(self._selected_entries);
@@ -394,7 +400,7 @@ function EmuList(x, y, w, h, text, element_height, content_slots, callback) : Em
         #endregion
         
         #region slider
-        if (n > slots) {
+        if (n > slots && self.draw_scroll_bar) {
             var sw = 16;
             var noutofrange = n - slots; // at minimum, one
             // the minimum slider height will never be below 20, but it'll scale up for longer lists;
