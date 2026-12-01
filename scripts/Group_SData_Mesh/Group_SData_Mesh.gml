@@ -372,9 +372,9 @@ function DataMesh(source) : SData(source) constructor {
                 case MeshCollisionShapes.TRIMESH:
                     break;
             }
-            var n = array_length(shape.metadata);
-            buffer_write(buffer, buffer_u32, n);
-            for (var j = 0; j < n; j++) {
+            var metadata_size = array_length(shape.metadata);
+            buffer_write(buffer, buffer_u32, metadata_size);
+            for (var j = 0; j < metadata_size; j++) {
                 buffer_write(buffer, buffer_string, shape.metadata[j].name);
                 buffer_write(buffer, buffer_string, shape.metadata[j].text);
             }
