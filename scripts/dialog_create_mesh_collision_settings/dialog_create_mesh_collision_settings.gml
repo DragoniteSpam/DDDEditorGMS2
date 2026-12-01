@@ -482,6 +482,8 @@ function dialog_create_mesh_collision_settings(mesh) {
                 array_push(selection.metadata, { name: "Name", text: "Value" });
             }
         })
+            .SetNext("METADATA DELETE")
+            .SetPrevious("METADATA DELETE")
             .SetUpdate(metadata_activation)
             .SetEnabled(false)
             .SetID("METADATA ADD"),
@@ -492,6 +494,8 @@ function dialog_create_mesh_collision_settings(mesh) {
                 array_delete(selection.metadata, index, 1);
             }
         })
+            .SetNext("METADATA ADD")
+            .SetPrevious("METADATA ADD")
             .SetUpdate(metadata_activation_secondary)
             .SetEnabled(false)
             .SetID("METADATA DELETE"),
