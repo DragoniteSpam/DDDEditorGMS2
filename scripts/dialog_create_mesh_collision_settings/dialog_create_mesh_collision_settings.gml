@@ -466,7 +466,7 @@ function dialog_create_mesh_collision_settings(mesh) {
             .SetInputBoxPosition(120)
             .SetEnabled(false)
             .SetID("METADATA NAME"),
-        new EmuInput(c2x, EMU_AUTO, ew_wide + ew, eh, "Text:", "", "Key value", 250, E_InputTypes.STRING, function() {
+        new EmuInput(c2x, EMU_AUTO, ew_wide + ew, eh, "Value:", "", "Key value", 250, E_InputTypes.STRING, function() {
             var selection = self.GetSibling("METADATA LIST").GetSelectedItem();
             if (selection != undefined) {
                 selection.text = self.value;
