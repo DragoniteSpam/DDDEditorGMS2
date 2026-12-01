@@ -481,6 +481,8 @@ function DataMesh(source) : SData(source) constructor {
             self.collision_shapes = source.collision_shapes;
             // updated variable name - it really should be the diameter though
             for (var i = 0, n = array_length(self.collision_shapes); i < n; i++) {
+                // if loading a version of the project older than metadata
+                self.collision_shapes[i][$ "metadata"] ??= [];
                 if (self.collision_shapes[i].type == MeshCollisionShapes.SPHERE) {
                     if (variable_struct_exists(self.collision_shapes[i], "radius"))
                         self.collision_shapes[i].diameter = self.collision_shapes[i].radius;
