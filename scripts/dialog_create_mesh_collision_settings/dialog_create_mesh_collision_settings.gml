@@ -4,11 +4,19 @@ function dialog_create_mesh_collision_settings(mesh) {
     
     var c1x = 32;
     var c2x = 352;
+    var c3x = 672;
     
-    var dialog = new EmuDialog(dw, dh, "Collision Shapes");
+    var ew = 320;
+    var ew_wide = 540;
+    var eh = 32;
+    
+    var dialog = new EmuDialog(dw, dh, "Shapes and Metadata");
     dialog.flags = DialogFlags.IS_MESH_COLLISION_SHAPES;
     dialog.mesh = mesh;
     dialog.active_shade = 0;
+    
+    dialog.width_normal = dw;
+    dialog.width_wide = 1240;
     
     var gizmo_collision = new GizmoSystem();
     gizmo_collision.dialog = dialog;
@@ -17,6 +25,16 @@ function dialog_create_mesh_collision_settings(mesh) {
     
     // reset this when the dialog is closed
     Stuff.mesh.gizmo_active = gizmo_collision;
+    
+    var metadata_activation = function() {
+        var selection = self.GetSibling("LIST").GetSelectedItem();
+        self.SetInteractive(selection != undefined);
+    };
+    
+    var metadata_activation_secondary = function() {
+        var selection = self.GetSibling("METADATA LIST").GetSelectedItem();
+        self.SetInteractive(selection != undefined);
+    };
     
     with (gizmo_collision) {
         self.DoAllTheStuff = function(mx, my, mouse_pos, mouse_dir, width, height) {
@@ -211,6 +229,40 @@ function dialog_create_mesh_collision_settings(mesh) {
                 }
             })
             .SetID("DUPLICATE"),
+        (new EmuCheckbox(c1x, EMU_AUTO, 256, 32, "Shape Metadata", false, function() {
+            //dialog_create_mesh_shape_metadata(self.GetSibling("LIST").GetSelectedItem());
+            
+            self.GetSibling("TRANS X").SetEnabled(!self.value);
+            self.GetSibling("TRANS Y").SetEnabled(!self.value);
+            self.GetSibling("TRANS Z").SetEnabled(!self.value);
+            self.GetSibling("ROT X").SetEnabled(!self.value);
+            self.GetSibling("ROT Y").SetEnabled(!self.value);
+            self.GetSibling("ROT Z").SetEnabled(!self.value);
+            self.GetSibling("SCALE X").SetEnabled(!self.value);
+            self.GetSibling("SCALE Y").SetEnabled(!self.value);
+            self.GetSibling("SCALE Z").SetEnabled(!self.value);
+            self.GetSibling("RADIUS").SetEnabled(!self.value);
+            self.GetSibling("LENGTH").SetEnabled(!self.value);
+            self.GetSibling("FROM BOUNDS").SetEnabled(!self.value);
+            self.GetSibling("TEXT_TRANSLATION").SetEnabled(!self.value);
+            self.GetSibling("TEXT_ROTATION").SetEnabled(!self.value);
+            self.GetSibling("TEXT_SCALE").SetEnabled(!self.value);
+            self.GetSibling("TEXT_OTHER").SetEnabled(!self.value);
+            
+            self.GetSibling("METADATA LIST").SetEnabled(self.value);
+            self.GetSibling("METADATA LIST TEXT").SetEnabled(self.value);
+            self.GetSibling("METADATA ADD").SetEnabled(self.value);
+            self.GetSibling("METADATA DELETE").SetEnabled(self.value);
+            self.GetSibling("METADATA NAME").SetEnabled(self.value);
+            self.GetSibling("METADATA TEXT").SetEnabled(self.value);
+            
+            self.root.width = self.value ? self.root.width_wide : self.root.width_normal;
+            self.GetSibling("$DEFAULT CLOSE BUTTON").x = self.root.width / 2 - EMU_DEFAULT_CLOSE_BUTTON_WIDTH / 2;
+        }))
+            .SetUpdate(function() {
+                self.SetInteractive(self.GetSibling("LIST").GetSelectedItem() != undefined);
+            })
+            .SetID("shape_metadata"),
         (new EmuButton(c1x, EMU_AUTO, 256, 32, "Delete Shape", function() {
             var selection = self.GetSibling("LIST").GetSelection();
             if (selection + 1) {
@@ -226,7 +278,8 @@ function dialog_create_mesh_collision_settings(mesh) {
             }
         }))
             .SetID("NAME"),
-        // column 2
+        
+        // column 2 - shape
         new EmuButton(c2x, 32, 256, 32, "From Bounding Box", function() {
             var mesh = self.root.mesh;
             var bounds = mesh.physical_bounds;
@@ -256,7 +309,8 @@ function dialog_create_mesh_collision_settings(mesh) {
         })
             .SetID("FROM BOUNDS")
             .SetInteractive(false),
-        new EmuText(c2x, EMU_AUTO, 256, 24, "Translation"),
+        new EmuText(c2x, EMU_AUTO, 256, 24, "Translation")
+            .SetID("TEXT_TRANSLATION"),
         (new EmuInput(c2x, EMU_AUTO, 256, 24, "    x:", "", "", 6, E_InputTypes.REAL, function() {
             self.root.mesh.collision_shapes[self.GetSibling("LIST").GetSelection()].position.x = real(self.value);
         }))
@@ -281,7 +335,8 @@ function dialog_create_mesh_collision_settings(mesh) {
             .SetRealNumberBounds(-9999, 9999)
             .SetID("TRANS Z")
             .SetInteractive(false),
-        new EmuText(c2x, EMU_AUTO, 256, 24, "Rotation"),
+        new EmuText(c2x, EMU_AUTO, 256, 24, "Rotation")
+            .SetID("TEXT_ROTATION"),
         (new EmuInput(c2x, EMU_AUTO, 256, 24, "    x:", "", "", 6, E_InputTypes.REAL, function() {
             self.root.mesh.collision_shapes[self.GetSibling("LIST").GetSelection()].rotation.x = real(self.value);
         }))
@@ -306,7 +361,8 @@ function dialog_create_mesh_collision_settings(mesh) {
             .SetRealNumberBounds(0, 360)
             .SetID("ROT Z")
             .SetInteractive(false),
-        new EmuText(c2x, EMU_AUTO, 256, 24, "Scale"),
+        new EmuText(c2x, EMU_AUTO, 256, 24, "Scale")
+            .SetID("TEXT_SCALE"),
         (new EmuInput(c2x, EMU_AUTO, 256, 24, "    x:", "", "", 6, E_InputTypes.REAL, function() {
             self.root.mesh.collision_shapes[self.GetSibling("LIST").GetSelection()].scale.x = real(self.value);
         }))
@@ -331,7 +387,8 @@ function dialog_create_mesh_collision_settings(mesh) {
             .SetRealNumberBounds(0.001, 9999)
             .SetID("SCALE Z")
             .SetInteractive(false),
-        new EmuText(c2x, EMU_AUTO, 256, 24, "Other"),
+        new EmuText(c2x, EMU_AUTO, 256, 24, "Other")
+            .SetID("TEXT_OTHER"),
         (new EmuInput(c2x, EMU_AUTO, 256, 24, "    Radius:", "", "", 6, E_InputTypes.REAL, function() {
             var shape = self.root.mesh.collision_shapes[self.GetSibling("LIST").GetSelection()];
             switch (shape.type) {
@@ -352,5 +409,91 @@ function dialog_create_mesh_collision_settings(mesh) {
             .SetRealNumberBounds(0.001, 9999)
             .SetID("LENGTH")
             .SetInteractive(false),
+        
+        // column 2 - metadata
+        new EmuList(c2x, EMU_BASE, ew, eh, "Metadata:", eh, 15, function() {
+            var selection = self.GetSelectedItem();
+            if (selection != undefined) {
+                var other_list = self.GetSibling("METADATA LIST TEXT");
+                other_list.ClearSelection();
+                other_list.SelectNoCallback(self.GetSelection());
+                
+                self.GetSibling("METADATA NAME").SetValue(selection.name);
+                self.GetSibling("METADATA TEXT").SetValue(selection.text);
+            }
+        })
+            .SetUpdate(function() {
+                var selection = self.GetSibling("LIST").GetSelectedItem();
+                self.SetInteractive(selection != undefined);
+                if (selection != undefined && selection.metadata != self.entries) {
+                    self.SetList(selection.metadata);
+                }
+            })
+            .SetScrollBar(false)
+            .SetEntryTypes(E_ListEntryTypes.STRUCTS)
+            .SetEnabled(false)
+            .SetID("METADATA LIST"),
+        new EmuList(c3x, EMU_INLINE, ew_wide, eh, "", eh, 15, function() {
+            var selection = self.GetSelectedItem();
+            if (selection != undefined) {
+                var other_list = self.GetSibling("METADATA LIST");
+                other_list.ClearSelection();
+                other_list.SelectNoCallback(self.GetSelection());
+                
+                self.GetSibling("METADATA NAME").SetValue(selection.name);
+                self.GetSibling("METADATA TEXT").SetValue(selection.text);
+            }
+        })
+            .SetUpdate(function() {
+                var selection = self.GetSibling("LIST").GetSelectedItem();
+                self.SetInteractive(selection != undefined);
+                if (selection != undefined && selection.metadata != self.entries) {
+                    self.SetList(selection.metadata);
+                }
+            })
+            .SetEntryTypes(E_ListEntryTypes.OTHER, function(item) {
+                return self.entries[item].text;
+            })
+            .SetEnabled(false)
+            .SetID("METADATA LIST TEXT"),
+        new EmuInput(c2x, EMU_AUTO, ew_wide + ew, eh, "Name:", "", "Key name", 50, E_InputTypes.STRING, function() {
+            var selection = self.GetSibling("METADATA LIST").GetSelectedItem();
+            if (selection != undefined) {
+                selection.name = self.value;
+            }
+        })
+            .SetUpdate(metadata_activation_secondary)
+            .SetInputBoxPosition(120)
+            .SetEnabled(false)
+            .SetID("METADATA NAME"),
+        new EmuInput(c2x, EMU_AUTO, ew_wide + ew, eh, "Text:", "", "Key value", 250, E_InputTypes.STRING, function() {
+            var selection = self.GetSibling("METADATA LIST").GetSelectedItem();
+            if (selection != undefined) {
+                selection.text = self.value;
+            }
+        })
+            .SetUpdate(metadata_activation_secondary)
+            .SetInputBoxPosition(120)
+            .SetEnabled(false)
+            .SetID("METADATA TEXT"),
+        new EmuButton(c2x, EMU_AUTO, ew, eh, "Add", function() {
+            var selection = self.GetSibling("LIST").GetSelectedItem();
+            if (selection != undefined) {
+                array_push(selection.metadata, { name: "Name", text: "Value" });
+            }
+        })
+            .SetUpdate(metadata_activation)
+            .SetEnabled(false)
+            .SetID("METADATA ADD"),
+        new EmuButton(c3x, EMU_INLINE, ew, eh, "Delete", function() {
+            var selection = self.GetSibling("LIST").GetSelectedItem();
+            var index = self.GetSibling("METADATA LIST").GetSelection();
+            if (selection != undefined && index != -1) {
+                array_delete(selection.metadata, index, 1);
+            }
+        })
+            .SetUpdate(metadata_activation_secondary)
+            .SetEnabled(false)
+            .SetID("METADATA DELETE"),
     ]).AddDefaultCloseButton();
 }

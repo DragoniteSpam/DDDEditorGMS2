@@ -98,7 +98,7 @@ function dialog_create_mesh_other_settings(list, selection) {
             }
         }))
             .SetTooltip("Collision shape data to go with this mesh."),
-        (new EmuButton(c2, EMU_AUTO, ew, eh, "Collision shapes", function() {
+        (new EmuButton(c2, EMU_AUTO, ew, eh, "Shapes and Metadata", function() {
             if (array_length(self.root.selection) != 1) return;
             dialog_create_mesh_collision_settings(self.root.list[self.root.selection[0]]);
         }))
