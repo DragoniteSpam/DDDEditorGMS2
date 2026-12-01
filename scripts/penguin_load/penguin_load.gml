@@ -1,3 +1,5 @@
+#macro PENGUIN_ALLOW_DUPLICATE_METADATA         false
+
 // feather ignore all
 function penguin_load(filename, vertex_format, freeze = true) {
     static HEADER_PRERELEASE = "derg";
@@ -17,7 +19,7 @@ function penguin_load(filename, vertex_format, freeze = true) {
         
         if (header != HEADER_PRERELEASE && header != HEADER_FINAL) {
             throw {
-                message: "Bad file header",
+                message: "Dunno what you tried to load but it probably wasnt a valid file",
                 longMessage: string("Expected '{0}' or '{1}', got: {2}", HEADER_PRERELEASE, HEADER_FINAL, header),
                 stacktrace: debug_get_callstack(),
                 script: penguin_load,
@@ -178,7 +180,14 @@ function penguin_load(filename, vertex_format, freeze = true) {
                     repeat (metadata_count) {
                         var name = buffer_read(buffer, buffer_string);
                         var text = buffer_read(buffer, buffer_string);
-                        array_push(shape.metadata, { name, text });
+                        
+                        if (!PENGUIN_ALLOW_DUPLICATE_METADATA) {
+                            if (struct_exists(shape.metadata, name)) {
+                                show_error($"The collision shape in {filename}/{penguin.name}/{shape_name} has a duplicate metadata key named {name}", true)
+                            }
+                        }
+                        
+                        shape.metadata[$ name] = text;
                     }
                 }
                 

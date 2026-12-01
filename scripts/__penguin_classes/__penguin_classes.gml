@@ -74,7 +74,7 @@ function PenguinMaterial() constructor {
 
 function PenguinCollisionShape() constructor {
     self.position = { x: 0, y: 0, z: 0 };
-    self.metadata = [];
+    self.metadata = { };
 }
 
 function PenguinCollisionShapeBox() : PenguinCollisionShape() constructor {
