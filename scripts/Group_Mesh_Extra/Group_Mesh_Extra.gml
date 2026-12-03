@@ -98,8 +98,7 @@ function mesh_combine_all(meshes_array) {
             for (var j = 0, n2 = array_length(mesh.submeshes); j < n2; j++) {
                 var submesh = mesh.submeshes[j];
                 var new_submesh = mesh.submeshes[j].Clone();
-                array_push(combine_mesh.submeshes, new_submesh);
-                new_submesh.owner = combine_mesh;
+                combine_mesh.AddSubmesh(new_submesh);
             }
         }
         
