@@ -185,24 +185,24 @@ function ui_render_surface_render_mesh_ed(mx, my) {
     // i legitimately dont know why the vertical offset here needs to be 32 and not self.y
     editor_gui_button(spr_camera_icons, 2, 16, self.height - 48, self.x, 32, null, function() {
         Stuff.mesh.camera.Reset();
-    });
+    }, "Reset camera");
     
     editor_gui_button(spr_gizmo_gizmos, Settings.mesh.draw_gizmos ? 1 : 0, 16 + 48 * 1, self.height - 48, self.x, 32, null, function() {
         Settings.mesh.draw_gizmos = !Settings.mesh.draw_gizmos;
-    });
+    }, "Toggle gizmos");
     if (Settings.mesh.draw_gizmos) {
         var gizmo_is_translate = (Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.TRANSLATE);
         var gizmo_is_rotate = (Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.ROTATE);
         var gizmo_is_scale = (Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.SCALE);
         editor_gui_button(spr_gizmo_translate, gizmo_is_translate ? 1 : 0, 16 + 48 * 2, self.height - 48, self.x, 32, null, function() {
             Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.TRANSLATE;
-        });
+        }, "Gizmo: translation mode");
         editor_gui_button(spr_gizmo_rotate, gizmo_is_rotate ? 1 : 0, 16 + 48 * 3, self.height - 48, self.x, 32, null, function() {
             Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.ROTATE;
-        });
+        }, "Gizmo: rotation mode");
         editor_gui_button(spr_gizmo_scale, gizmo_is_scale ? 1 : 0, 16 + 48 * 4, self.height - 48, self.x, 32, null, function() {
             Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.SCALE;
-        });
+        }, "Gizmo: scaling mode");
     }
     #endregion
 }
