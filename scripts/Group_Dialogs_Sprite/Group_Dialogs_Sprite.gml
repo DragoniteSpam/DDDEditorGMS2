@@ -216,6 +216,11 @@ function sprite_dialog_rearrange(sprite) {
             
             matrix_set(matrix_world, matrix_build_identity());
             shader_reset();
+            
+            self.minicam.ApplyDefault();
+            editor_gui_button(spr_camera_icons, 2, 16, self.height - 48, 0, 0, null, function() {
+                self.minicam.Reset();
+            }, "Reset Camera", mx, my);
         }, function(mx, my) {
             // step
             

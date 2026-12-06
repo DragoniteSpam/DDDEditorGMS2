@@ -137,7 +137,7 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
     ]);
     
     dg.AddContent([
-        (new EmuRenderSurface(tabs.x + tabs.width + 32, EMU_BASE, 480, 480, function() {
+        (new EmuRenderSurface(tabs.x + tabs.width + 32, EMU_BASE, 480, 480, function(mx, my) {
             // draw
             self.minicam.Apply();
             
@@ -169,6 +169,11 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
                 matrix_set(matrix_world, matrix_build_identity());
                 shader_reset();
             }
+            
+            self.minicam.ApplyDefault();
+            editor_gui_button(spr_camera_icons, 2, 16, self.height - 48, 0, 0, null, function() {
+                self.minicam.Reset();
+            }, "Reset Camera", mx, my);
         }, function(mx, my) {
             // step
             self.minicam.Update(mx, my, 0, 0, self.width - 1, self.height - 1);

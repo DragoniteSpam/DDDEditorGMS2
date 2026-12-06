@@ -416,7 +416,7 @@ function dialog_create_manager_graphics() {
                 self.SetInteractive(data.index != -1);
             })
             .SetID("REARRANGE"),
-        (new EmuRenderSurface(col3, EMU_BASE, 640, 640, function() {
+        (new EmuRenderSurface(col3, EMU_BASE, 640, 640, function(mx, my) {
             self.minicam.Apply();
             
             draw_clear(EMU_COLOR_BACK);
@@ -437,6 +437,11 @@ function dialog_create_manager_graphics() {
                 
                 draw_cutout(0, 0, image.width, image.height, c_black, 0.5);
             }
+            
+            self.minicam.ApplyDefault();
+            editor_gui_button(spr_camera_icons, 2, 16, self.height - 48, 0, 0, null, function() {
+                self.minicam.Reset();
+            }, "Reset camera",  mx, my);
         }, function(mx, my) {
             // step
             self.minicam.Update(mx, my, 0, 0, self.width - 1, self.height - 1);

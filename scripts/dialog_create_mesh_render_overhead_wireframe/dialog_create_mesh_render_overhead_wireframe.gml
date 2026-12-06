@@ -155,7 +155,7 @@ function dialog_create_mesh_render_overhead_wireframe(mesh) {
                 sprite_save(self.root.render, 0, filename);
             }
         }),
-        new EmuRenderSurface(c2x, 32, 640, 640, function() {
+        new EmuRenderSurface(c2x, 32, 640, 640, function(mx, my) {
             // draw
             self.minicam.Apply();
             
@@ -164,6 +164,11 @@ function dialog_create_mesh_render_overhead_wireframe(mesh) {
                 self.root.create_render();
             }
             draw_sprite(self.root.render, 0, 0, 0);
+            
+            self.minicam.ApplyDefault();
+            editor_gui_button(spr_camera_icons, 2, 16, self.height - 48, 0, 0, null, function() {
+                self.minicam.Reset();
+            }, "Reset Camera", mx, my);
         }, function(mx,  my) {
             // step
             self.minicam.Update(mx, my, 0, 0, self.width - 1, self.height - 1);

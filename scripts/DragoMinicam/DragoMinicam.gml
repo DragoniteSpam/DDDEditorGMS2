@@ -6,7 +6,21 @@ function DragoMinicam(x, y, w, h) constructor {
     self.zoom = 1;  // this is the scale that the view should be drawn at; 0.5x is zoomed in, 2x is zoomed out
     self.zoom_target = 1;
     
+    self.default_x = x;
+    self.default_y = y;
+    self.default_w = w;
+    self.default_h = h;
+    
     self.locked = false;
+    
+    static Reset = function() {
+        self.x = self.default_x;
+        self.y = self.default_y;
+        self.w = self.default_w;
+        self.h = self.default_h;
+        self.zoom = 1;
+        self.zoom_target = 1;
+    };
     
     static Update = function(mx, my, x1 = -infinity, y1 = -infinity, x2 = infinity, y2 = infinity) {
         self.zoom = lerp(self.zoom, self.zoom_target, 0.25);
@@ -66,6 +80,17 @@ function DragoMinicam(x, y, w, h) constructor {
         static camera = camera_create();
         matrix_build_lookat(self.x, self.y, 100, self.x, self.y, 0, 0, -1, 0, view_mat);
         matrix_build_projection_ortho(self.w * self.zoom, -self.h * self.zoom, 1, 1000, proj_mat);
+        camera_set_view_mat(camera, view_mat);
+        camera_set_proj_mat(camera, proj_mat);
+        camera_apply(camera);
+    }
+    
+    static ApplyDefault = function() {
+        static view_mat = matrix_build_identity();
+        static proj_mat = matrix_build_identity();
+        static camera = camera_create();
+        matrix_build_lookat(self.default_x, self.default_y, 100, self.default_x, self.default_y, 0, 0, -1, 0, view_mat);
+        matrix_build_projection_ortho(self.default_w, -self.default_h, 1, 1000, proj_mat);
         camera_set_view_mat(camera, view_mat);
         camera_set_proj_mat(camera, proj_mat);
         camera_apply(camera);
