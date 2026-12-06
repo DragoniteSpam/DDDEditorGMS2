@@ -156,12 +156,22 @@ function dialog_create_mesh_render_overhead_wireframe(mesh) {
             }
         }),
         new EmuRenderSurface(c2x, 32, 640, 640, function() {
+            // draw
+            self.minicam.Apply();
+            
             draw_clear(c_black);
             if (self.root.render == undefined) {
                 self.root.create_render();
             }
             draw_sprite(self.root.render, 0, 0, 0);
-        }, emu_null, emu_null, function() {
+        }, function(mx,  my) {
+            // step
+            self.minicam.Update(mx, my, 0, 0, self.width - 1, self.height - 1);
+        }, function() {
+            // create
+            self.minicam = new DragoMinicam(self.width / 2, self.height / 2, self.width, self.height);
+        }, function() {
+            // destroy
             if (sprite_exists(self.root.render)) {
                 sprite_delete(self.root.render);
             }
