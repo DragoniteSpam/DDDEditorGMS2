@@ -198,20 +198,35 @@ function dialog_create_mesh_collision_settings(mesh) {
             .SetID("LIST"),
         (new EmuButton(c1x, EMU_AUTO, 256, 32, "Add Sphere", function() {
             self.root.mesh.AddCollisionShape(MeshCollisionShapeSphere);
+            if (self.GetSibling("LIST").GetSelectedItem() == undefined) {
+                self.GetSibling("LIST").Select(array_length(self.root.mesh.collision_shapes) - 1);
+            }
         }))
             .SetID("ADD SPHERE"),
         (new EmuButton(c1x, EMU_AUTO, 256, 32, "Add Box", function() {
             self.root.mesh.AddCollisionShape(MeshCollisionShapeBox);
+            if (self.GetSibling("LIST").GetSelectedItem() == undefined) {
+                self.GetSibling("LIST").Select(array_length(self.root.mesh.collision_shapes) - 1);
+            }
         })).SetID("add_box"),
         (new EmuButton(c1x, EMU_AUTO, 256, 32, "Add Capsule", function() {
             self.root.mesh.AddCollisionShape(MeshCollisionShapeCapsule);
+            if (self.GetSibling("LIST").GetSelectedItem() == undefined) {
+                self.GetSibling("LIST").Select(array_length(self.root.mesh.collision_shapes) - 1);
+            }
         })).SetID("add_capsule"),
         /*(new EmuButton(c1x, EMU_AUTO, 256, 32, "Add Trimesh (from mesh)", function() {
             //var trimesh = self.root.mesh.AddCollisionShape(MeshCollisionShapeTrimesh);
+            if (self.GetSibling("LIST").GetSelectedItem() == undefined) {
+                self.GetSibling("LIST").Select(array_length(self.root.mesh.collision_shapes) - 1);
+            }
         }))
             .SetID("ADD TIRMESH"),
         (new EmuButton(c1x, EMU_AUTO, 256, 32, "Add Trimesh (from file)", function() {
             //var trimesh = self.root.mesh.AddCollisionShape(MeshCollisionShapeTrimesh);
+            if (self.GetSibling("LIST").GetSelectedItem() == undefined) {
+                self.GetSibling("LIST").Select(array_length(self.root.mesh.collision_shapes) - 1);
+            }
         }))
             .SetID("ADD TRIMESH FROM FILE"),*/
         (new EmuButton(c1x, EMU_AUTO, 256, 32, "Duplicate", function() {
@@ -480,6 +495,9 @@ function dialog_create_mesh_collision_settings(mesh) {
             var selection = self.GetSibling("LIST").GetSelectedItem();
             if (selection != undefined) {
                 array_push(selection.metadata, { name: "Name", text: "Value" });
+                if (self.GetSibling("METADATA LIST").GetSelectedItem() == undefined) {
+                    self.GetSibling("METADATA LIST").Select(array_length(selection.metadata) - 1);
+                }
             }
         })
             .SetNext("METADATA DELETE")
