@@ -187,17 +187,20 @@ function ui_render_surface_render_mesh_ed(mx, my) {
         Stuff.mesh.camera.Reset();
     });
     
+    editor_gui_button(spr_gizmo_gizmos, Settings.mesh.draw_gizmos ? 1 : 0, 16 + 48 * 1, self.height - 48, self.x, 32, null, function() {
+        Settings.mesh.draw_gizmos = !Settings.mesh.draw_gizmos;
+    });
     if (Settings.mesh.draw_gizmos) {
         var gizmo_is_translate = (Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.TRANSLATE);
         var gizmo_is_rotate = (Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.ROTATE);
         var gizmo_is_scale = (Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.SCALE);
-        editor_gui_button(spr_gizmo_translate, gizmo_is_translate ? 1 : 0, 16 + 48 * 1, self.height - 48, self.x, 32, null, function() {
+        editor_gui_button(spr_gizmo_translate, gizmo_is_translate ? 1 : 0, 16 + 48 * 2, self.height - 48, self.x, 32, null, function() {
             Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.TRANSLATE;
         });
-        editor_gui_button(spr_gizmo_rotate, gizmo_is_rotate ? 1 : 0, 16 + 48 * 2, self.height - 48, self.x, 32, null, function() {
+        editor_gui_button(spr_gizmo_rotate, gizmo_is_rotate ? 1 : 0, 16 + 48 * 3, self.height - 48, self.x, 32, null, function() {
             Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.ROTATE;
         });
-        editor_gui_button(spr_gizmo_scale, gizmo_is_scale ? 1 : 0, 16 + 48 * 3, self.height - 48, self.x, 32, null, function() {
+        editor_gui_button(spr_gizmo_scale, gizmo_is_scale ? 1 : 0, 16 + 48 * 4, self.height - 48, self.x, 32, null, function() {
             Stuff.mesh.gizmo_active.gizmo_type = EditorGizmoModes.SCALE;
         });
     }

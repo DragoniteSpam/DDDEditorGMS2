@@ -606,6 +606,7 @@
     {"name":"spr_event_prefab_break","order":15,"path":"sprites/spr_event_prefab_break/spr_event_prefab_break.yy",},
     {"name":"spr_event_prefab_revert","order":16,"path":"sprites/spr_event_prefab_revert/spr_event_prefab_revert.yy",},
     {"name":"spr_event_prefab","order":14,"path":"sprites/spr_event_prefab/spr_event_prefab.yy",},
+    {"name":"spr_gizmo_gizmos","order":5,"path":"sprites/spr_gizmo_gizmos/spr_gizmo_gizmos.yy",},
     {"name":"spr_gizmo_rotate","order":3,"path":"sprites/spr_gizmo_rotate/spr_gizmo_rotate.yy",},
     {"name":"spr_gizmo_scale","order":4,"path":"sprites/spr_gizmo_scale/spr_gizmo_scale.yy",},
     {"name":"spr_gizmo_translate","order":2,"path":"sprites/spr_gizmo_translate/spr_gizmo_translate.yy",},
