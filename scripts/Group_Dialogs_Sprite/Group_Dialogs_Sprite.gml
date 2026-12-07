@@ -155,6 +155,7 @@ function sprite_dialog_rearrange(sprite) {
                     if (self.selection.Area() < 1) {
                         self.selection = undefined;
                     } else {
+                        self.selection.Correct();
                         // otherwise, copy the selection region and cut a hole
                         if (!self.selection_moving) {
                             self.root.CutSurface(self.selection.X1(), self.selection.Y1(), self.selection.W(), self.selection.H());

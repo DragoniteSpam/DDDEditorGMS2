@@ -28,6 +28,17 @@ function Rectangle(x1, y1, x2, y2) constructor {
         return max(self.y1, self.y2);
     };
     
+    static Correct = function() {
+        var minx = min(self.x1, self.x2);
+        var miny = min(self.y1, self.y2);
+        var maxx = max(self.x1, self.x2);
+        var maxy = max(self.y1, self.y2);
+        self.x1 = minx;
+        self.y1 = miny;
+        self.x2 = maxx;
+        self.y2 = maxy;
+    };
+    
     static Area = function() {
         return abs((self.x2 - self.x1) * (self.y2 - self.y1));
     };
