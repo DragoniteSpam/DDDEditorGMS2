@@ -152,10 +152,15 @@ function sprite_dialog_rearrange(sprite) {
                 // if you release the button and there is a selection, if the
                 // selection has zero surface area, unselect
                 if (self.selection) {
+                    self.selection.Correct();
+                    self.selection.x1 = max(0, self.selection.x1);
+                    self.selection.y1 = max(0, self.selection.y1);
+                    self.selection.x2 = min(surface_get_width(self.root.surf) - 1, self.selection.x2);
+                    self.selection.y2 = min(surface_get_height(self.root.surf) - 1, self.selection.y2);
+                    
                     if (self.selection.Area() < 1) {
                         self.selection = undefined;
                     } else {
-                        self.selection.Correct();
                         // otherwise, copy the selection region and cut a hole
                         if (!self.selection_moving) {
                             self.root.CutSurface(self.selection.X1(), self.selection.Y1(), self.selection.W(), self.selection.H());
@@ -347,7 +352,10 @@ function sprite_dialog_rearrange(sprite) {
         draw_clear_alpha(c_black, 0);
         gpu_set_blendmode(bm_add);
         
-        draw_surface_part(self.surf, x, y, w, h, 0, 0);
+        // if I fix the problem from the other end there should no longer be
+        // problems where the surface draws out of bounds, but just in case
+        // there are any other problems...
+        draw_surface_part(self.surf, x, y, min(surface_get_width(self.surf) - x, w), min(surface_get_height(self.surf) - y, h), 0, 0);
         
         gpu_set_blendmode(bm_normal);
         surface_reset_target();
