@@ -29,7 +29,7 @@ function Rectangle(x1, y1, x2, y2) constructor {
     };
     
     static Area = function() {
-        return (self.x2 - self.x1) * (self.y2 - self.y1);
+        return abs((self.x2 - self.x1) * (self.y2 - self.y1));
     };
     
     static Contains = function(x, y) {
