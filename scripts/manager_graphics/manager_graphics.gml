@@ -46,7 +46,7 @@ function dialog_create_manager_graphics() {
     }
     
     dialog.AddContent([
-        (new EmuList(col1, EMU_AUTO, element_width, element_height, "Images:", element_height, !IS_MESH_MODE ? 14 : 20, function() {
+        (new EmuList(col1, EMU_AUTO, element_width, element_height, "Images:", element_height, !IS_MESH_MODE ? 14 : 18, function() {
             if (self.root) {
                 self.root.Refresh({ list: self.entries, index: self.GetSelection() });
             }
@@ -84,6 +84,7 @@ function dialog_create_manager_graphics() {
             static mark_unused = function(data, array) {
                 for (var i = 0, n = array_length(array); i < n; i++) {
                     var graphic = array[i];
+                    graphic.flag_unused = false;
                     data[$ graphic.GUID] = false;
                 }
             };
@@ -114,7 +115,8 @@ function dialog_create_manager_graphics() {
                     guid_get(keys[i]).flag_unused = true;
                 }
             }
-        }),
+        })
+            .SetID("MARK UNUSED"),
         new EmuButton(col1 + element_width / 2, EMU_INLINE, element_width / 2, element_height, "Identify Using", function() {
             if (!self.GetSibling("LIST").GetSelectedItem()) return;
             
@@ -134,6 +136,32 @@ function dialog_create_manager_graphics() {
                     }
                 }
             }
+        }),
+        new EmuButton(col1, EMU_AUTO, element_width, element_height, "Purge", function() {
+            self.GetSibling("MARK UNUSED").callback();
+            
+            static purge = function(array) {
+                var n = 0;
+                for (var i = array_length(array) - 1; i >= 0; i--) {
+                    if (array[i].flag_unused) {
+                        array[i].Destroy();
+                        array_delete(array, i, 1);
+                        n++;
+                    }
+                }
+                return n;
+            };
+            
+            purge(Game.graphics.tilesets);
+            purge(Game.graphics.overworlds);
+            purge(Game.graphics.battlers);
+            purge(Game.graphics.ui);
+            purge(Game.graphics.skybox);
+            purge(Game.graphics.particles);
+            purge(Game.graphics.etc);
+            
+            self.GetSibling("LIST").Deselect();
+            self.root.Refresh({ list: self.root.graphics_list, index: self.GetSibling("LIST").GetSelection() });
         }),
         (new EmuButton(col2, EMU_BASE, element_width, element_height, "Add Image", function() {
             var fn = get_open_filename_image();
