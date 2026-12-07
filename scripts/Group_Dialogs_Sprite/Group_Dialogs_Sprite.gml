@@ -85,8 +85,8 @@ function sprite_dialog_rearrange(sprite) {
             
             var mouse = self.minicam.GetWorldSpace(mx, my);
             if (grid > 0) {
-                mouse.x = round(mouse.x / grid) * grid;
-                mouse.y = round(mouse.y / grid) * grid;
+                mouse.x = floor(mouse.x / grid) * grid;
+                mouse.y = floor(mouse.y / grid) * grid;
             }
             
             if (mouse_check_button_pressed(mb_left)) {
