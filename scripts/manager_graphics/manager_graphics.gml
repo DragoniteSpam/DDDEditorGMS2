@@ -152,16 +152,19 @@ function dialog_create_manager_graphics() {
                 return n;
             };
             
-            purge(Game.graphics.tilesets);
-            purge(Game.graphics.overworlds);
-            purge(Game.graphics.battlers);
-            purge(Game.graphics.ui);
-            purge(Game.graphics.skybox);
-            purge(Game.graphics.particles);
-            purge(Game.graphics.etc);
+            var n = 0;
+            n += purge(Game.graphics.tilesets);
+            n += purge(Game.graphics.overworlds);
+            n += purge(Game.graphics.battlers);
+            n += purge(Game.graphics.ui);
+            n += purge(Game.graphics.skybox);
+            n += purge(Game.graphics.particles);
+            n += purge(Game.graphics.etc);
             
-            self.GetSibling("LIST").Deselect();
-            self.root.Refresh({ list: self.root.graphics_list, index: self.GetSibling("LIST").GetSelection() });
+            if (n > 0) {
+                self.GetSibling("LIST").Deselect();
+                self.root.Refresh({ list: self.root.graphics_list, index: self.GetSibling("LIST").GetSelection() });
+            }
         }),
         (new EmuButton(col2, EMU_BASE, element_width, element_height, "Add Image", function() {
             var fn = get_open_filename_image();
