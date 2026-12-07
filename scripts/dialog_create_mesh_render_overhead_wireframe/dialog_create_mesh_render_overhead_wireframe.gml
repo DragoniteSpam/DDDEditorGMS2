@@ -160,9 +160,13 @@ function dialog_create_mesh_render_overhead_wireframe(mesh) {
             self.minicam.Apply();
             
             draw_clear(c_black);
+            draw_sprite_tiled(spr_emu_checker, 0, 0, 0);
+            
             if (self.root.render == undefined) {
                 self.root.create_render();
             }
+            
+            draw_cutout(0, 0, sprite_get_width(self.root.render), sprite_get_height(self.root.render), c_black, 0.5);
             draw_sprite(self.root.render, 0, 0, 0);
             
             self.minicam.ApplyDefault();
