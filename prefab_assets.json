@@ -3,6 +3,14 @@
   "assets": [
     {
       "export": 2,
+      "name": "__penguin_classes"
+    },
+    {
+      "export": 2,
+      "name": "penguin_load"
+    },
+    {
+      "export": 2,
       "name": "spr_terrain_gen_part_circle"
     },
     {

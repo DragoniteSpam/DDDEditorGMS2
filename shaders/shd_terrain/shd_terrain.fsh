@@ -31,6 +31,7 @@ void WaterFog(inout vec4 baseColor) {
 
 uniform sampler2D u_TexLookup;
 uniform sampler2D u_TexColor;
+uniform sampler2D samp_texture_blend;
 
 uniform vec2 u_TerrainSizeF;
 
@@ -126,8 +127,13 @@ void main() {
     if (u_OptViewData == DATA_DIFFUSE) {
         vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
         vec4 textureSamplerUV = texture2D(u_TexLookup, worldTextureUV);
-        vec4 sampled = texture2D(gm_BaseTexture, textureSamplerUV.rg/* + v_Texcoord*/);
-        vec4 color = vec4(texture2D(u_TexColor, worldTextureUV).rgb, 1) * sampled;
+        vec4 sampled_front = texture2D(gm_BaseTexture, textureSamplerUV.rg);
+        vec4 sampled_back = texture2D(gm_BaseTexture, textureSamplerUV.ba);
+        vec4 sampled_color = texture2D(u_TexColor, worldTextureUV);
+        vec4 sampled_texture_blend = texture2D(samp_texture_blend, worldTextureUV);
+        
+        vec4 sampled = mix(sampled_back, sampled_front, sampled_texture_blend.r);
+        vec4 color = vec4(sampled_color.rgb, 1) * sampled;
         
         vec3 accumulatedColor = u_LightAmbientColor + (max(0.0, NdotL) + max(0.0, NdotLSecondary));
         color.rgb *= accumulatedColor;
@@ -135,8 +141,8 @@ void main() {
         CommonFog(color);
         WaterFog(color);
         
-        gl_FragColor = color;
-            gl_FragColor = sampled;
+        gl_FragColor = sampled_front;
+        //gl_FragColor.rgb = vec3(sampled_texture_blend.r);
     } else if (u_OptViewData == DATA_POSITION) {
         gl_FragColor = vec4(v_WorldPosition.xyz / vec3(u_TerrainSizeF, 256), 1);
     } else if (u_OptViewData == DATA_NORMAL) {

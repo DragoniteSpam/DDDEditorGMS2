@@ -18,6 +18,9 @@ function Terrain(w, h) constructor {
     self.color = (new Phoenix(self.w * Settings.terrain.color_scale, self.h * Settings.terrain.color_scale, {
         // no default settings, yet
     }));
+    self.texture_blend = (new Phoenix(self.w, self.h, {
+        // no default settings, yet
+    }));
     self.texture = (new Phoenix(self.w, self.h, {
         def_color: c_black,
         blend_enable: false
@@ -50,6 +53,7 @@ function Terrain(w, h) constructor {
         static u_world_offset = shader_get_uniform(shd_terrain, "u_WorldOffset");
         static u_terrain_size = shader_get_uniform(shd_terrain, "u_TerrainSize");
         static samp_heightmap = shader_get_sampler_index(shd_terrain, "samp_heightmap");
+        static samp_texture_blend = shader_get_sampler_index(shd_terrain, "samp_texture_blend");
         static samp_tex_color = shader_get_sampler_index(shd_terrain, "u_TexColor");
         
         shader_set(shd_terrain);
@@ -58,6 +62,7 @@ function Terrain(w, h) constructor {
         
         shader_set_uniform_f(u_terrain_size, self.w, self.h);
         texture_set_stage_vs(samp_heightmap, surface_get_texture(self.height.surface));// color stuff
+        texture_set_stage(samp_texture_blend, surface_get_texture(self.texture_blend.surface));
         texture_set_stage(samp_tex_color, surface_get_texture(self.color.surface));
         
         var stats = Stuff.terrain.stats;
@@ -147,6 +152,7 @@ function Terrain(w, h) constructor {
         }
         self.height.Destroy();
         self.color.Destroy();
+        self.texture_blend.Destroy();
         self.texture.Destroy();
     };
     

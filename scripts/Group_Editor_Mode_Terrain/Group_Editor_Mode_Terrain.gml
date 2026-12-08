@@ -80,6 +80,16 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         
         self.terrain.texture.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, c_white, 1);
         gpu_set_blendenable(true);
+        
+        gpu_set_colourwriteenable(true, true, true, true);
+        gpu_set_blendmode(bm_normal);
+        
+        self.terrain.texture_blend.SetBrush(self.brush_sprites[Settings.terrain.tile_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE)
+        //self.terrain.texture_blend.SetShader(shd_terrain_paint_texture_alpha);
+        //self.terrain.texture_blend.SetBlendMode((dir > 0) ? bm_add : bm_subtract);
+        //self.terrain.texture_blend.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, dir > 0 ? c_white : c_black, Settings.terrain.paint_strength * Stuff.dt);
+        self.terrain.texture_blend.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, dir > 0 ? c_white : c_black, 1);
+        
         gpu_set_colourwriteenable(true, true, true, true);
     };
     

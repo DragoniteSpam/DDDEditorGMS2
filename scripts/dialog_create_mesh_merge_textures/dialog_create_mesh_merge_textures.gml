@@ -30,6 +30,7 @@ function dialog_create_mesh_merge_textures(list, selection) {
         var cache_textures_normal = { };
         var cache_textures_specular_color = { };
         var cache_textures_specular_highlight = { };
+        // don't merge palettes - that isn't something that really makes sense to do
         
         var list = self.root.list;
         var selection = self.root.selection;

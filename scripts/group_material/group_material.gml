@@ -7,7 +7,8 @@ function Material(
         tex_base = NULL,
         tex_normal = NULL,
         tex_specular_color = NULL,
-        tex_specular_highlight = NULL
+        tex_specular_highlight = NULL,
+        tex_palette = NULL
     ) constructor {
     
     self.name = "Material";
@@ -19,6 +20,7 @@ function Material(
     self.tex_normal = tex_normal;
     self.tex_specular_color = tex_specular_color;
     self.tex_specular_highlight = tex_specular_highlight;
+    self.tex_palette = tex_palette;
     
     if (is_struct(source)) {
         self.name = source.name;
@@ -30,6 +32,7 @@ function Material(
         self.tex_normal = source[$ "tex_normal"] ?? NULL;
         self.tex_specular_color = source.tex_specular_color;
         self.tex_specular_highlight = source.tex_specular_highlight;
+        self.tex_palette = source.tex_palette;
     } else {
         self.name = source;
     }
@@ -48,6 +51,7 @@ function Material(
         json.tex_normal = self.tex_normal;
         json.tex_specular_color = self.tex_specular_color;
         json.tex_specular_highlight = self.tex_specular_highlight;
+        json.tex_palette = self.tex_palette;
         
         return json;
     };
@@ -60,6 +64,7 @@ function Material(
         buffer_write(buffer, buffer_datatype, self.tex_normal);
         buffer_write(buffer, buffer_datatype, self.tex_specular_color);
         buffer_write(buffer, buffer_datatype, self.tex_specular_highlight);
+        buffer_write(buffer, buffer_datatype, self.tex_palette);
     };
     
     self.HasAnyTextures = function() {
@@ -67,6 +72,7 @@ function Material(
         if (self.tex_normal != NULL) return true;
         if (self.tex_specular_color != NULL) return true;
         if (self.tex_specular_highlight != NULL) return true;
+        if (self.tex_palette != NULL) return true;
         return false;
     };
 }

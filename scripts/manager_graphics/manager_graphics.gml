@@ -106,6 +106,7 @@ function dialog_create_manager_graphics() {
                     if (submesh.tex_normal != NULL) states[$ submesh.tex_normal] = true;
                     if (submesh.tex_specular_color != NULL) states[$ submesh.tex_specular_color] = true;
                     if (submesh.tex_specular_highlight != NULL) states[$ submesh.tex_specular_highlight] = true;
+                    if (submesh.tex_palette != NULL) states[$ submesh.tex_palette] = true;
                 }
             }
             
@@ -130,7 +131,7 @@ function dialog_create_manager_graphics() {
                 mesh.flag_unused = false;
                 for (var j = 0, n2 = array_length(mesh.submeshes); j < n2; j++) {
                     var submesh = mesh.submeshes[j];
-                    if (submesh.tex_base == image || submesh.tex_normal == image || submesh.tex_specular_color == image || submesh.tex_specular_highlight == image) {
+                    if (submesh.tex_base == image || submesh.tex_normal == image || submesh.tex_specular_color == image || submesh.tex_specular_highlight == image || submesh.tex_palette == image) {
                         mesh.flag_unused = true;
                         break;
                     }

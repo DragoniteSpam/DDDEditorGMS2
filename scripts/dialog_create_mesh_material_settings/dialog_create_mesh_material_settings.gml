@@ -65,6 +65,7 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
     var id_normal = find_common_tileset_index(mesh_list, selection, function(thing) { return thing.tex_normal; });
     var id_specular_color = find_common_tileset_index(mesh_list, selection, function(thing) { return thing.tex_specular_color; });
     var id_specular_highlight = find_common_tileset_index(mesh_list, selection, function(thing) { return thing.tex_specular_highlight; });
+    var id_palette = find_common_tileset_index(mesh_list, selection, function(thing) { return thing.tex_palette; });
     
     var common_diffuse_color = find_common_value(mesh_list, selection, function(thing) { return thing.col_diffuse; });
     if (common_diffuse_color == -1) common_diffuse_color = c_white;
@@ -109,15 +110,16 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
     }
     
     var tab_base = new EmuTab("Diffuse");
+    var tab_palette = new EmuTab("Palette").SetID("TAB PALETTE");
     var tab_normal = new EmuTab("Normal Map").SetInteractive(false);
     var tab_specular_color = new EmuTab("Specular Color").SetInteractive(false);
     var tab_specular = new EmuTab("Specular Map").SetInteractive(false);
     
     var tabs = new EmuTabGroup(default_mesh_tex_only ? col1 : col2, EMU_BASE, ew + 32 + 32, dg.height - 128, 1, eh);
     if (!IS_MESH_MODE) {
-        tabs.AddTabs(0, [tab_base, tab_normal, tab_specular_color, tab_specular]);
+        tabs.AddTabs(0, [tab_base, tab_palette, tab_normal, tab_specular_color, tab_specular]);
     } else {
-        tabs.AddTabs(0, [tab_base]);
+        tabs.AddTabs(0, [tab_base, tab_palette]);
     }
     tabs.SetID("TAB GROUP");
     tabs.RequestActivateTab(tab_base);
@@ -154,7 +156,7 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
             var shortest_dimension = min(1, self.width / sw, self.height / sh);
             draw_sprite_ext(tex.picture, 0, 0, 0, shortest_dimension, shortest_dimension, 0, c_white, 1);
             
-            if (self.GetSibling("VIEW UVS").value) {
+            if (self.GetSibling("VIEW UVS").value && self.GetSibling("TAB GROUP").GetActiveTab().identifier != "TAB PALETTE") {
                 var ww = shortest_dimension * sw;
                 var hh = shortest_dimension * sh;
                 
@@ -324,6 +326,8 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
         }))
             .SetTooltip("Reset the vertex color to white with 100% transparency.")
     ]);
+    
+    tab_palette.AddContent(texture_list_general(col1, ew, eh, "Palette:", function(submesh, tex) { submesh.tex_palette = tex; }, function(submesh) { return submesh.tex_palette; }, id_palette));
     tab_normal.AddContent(texture_list_general(col1, ew, eh, "Normal map:", function(submesh, tex) { submesh.tex_normal = tex; }, function(submesh) { return submesh.tex_normal; }, id_normal));
     tab_specular_color.AddContent(texture_list_general(col1, ew, eh, "Specular color:", function(submesh, tex) { submesh.tex_specular_color = tex; }, function(submesh) { return submesh.tex_specular_color; }, id_specular_color));
     tab_specular.AddContent(texture_list_general(col1, ew, eh, "Specular highlight map:", function(submesh, tex) { submesh.tex_specular_highlight = tex; }, function(submesh) { return submesh.tex_specular_highlight; }, id_specular_highlight));

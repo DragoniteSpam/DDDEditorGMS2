@@ -17,6 +17,7 @@ function MeshSubmesh(source) constructor {
     self.tex_normal = NULL;
     self.tex_specular_color = NULL;
     self.tex_specular_highlight = NULL;
+    self.tex_palette = NULL;
     
     // not serialized
     self.editor_visible = true;
@@ -36,6 +37,7 @@ function MeshSubmesh(source) constructor {
         self.tex_normal = source[$ "tex_normal"] ?? NULL;
         self.tex_specular_color = source[$ "tex_specular_color"] ?? NULL;
         self.tex_specular_highlight = source[$ "tex_specular_highlight"] ?? NULL;
+        self.tex_palette = source[$ "tex_palette"] ?? NULL;
         self.texture_scale = source[$ "texture_scale"] ?? NULL;
     }
     
@@ -67,6 +69,7 @@ function MeshSubmesh(source) constructor {
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, self.tex_specular_color);
         buffer_write(buffer, buffer_datatype, self.tex_specular_highlight);
+        buffer_write(buffer, buffer_datatype, self.tex_palette);
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, "");
@@ -93,6 +96,7 @@ function MeshSubmesh(source) constructor {
             col_specular_exponent: self.col_specular_exponent,
             tex_base: self.tex_base,
             tex_normal: self.tex_normal,
+            tex_palette: self.tex_palette,
             tex_specular_color: self.tex_specular_color,
             tex_specular_highlight: self.tex_specular_highlight
         };
@@ -311,6 +315,7 @@ function MeshSubmesh(source) constructor {
         self.col_specular = material.col_specular;
         self.col_specular_exponent = material.col_specular_exponent;
         self.tex_base = material.tex_base;
+        self.tex_palette = material.tex_palette;
         self.tex_normal = material.tex_normal;
         self.tex_specular_color = material.tex_specular_color;
         self.tex_specular_highlight = material.tex_specular_highlight;

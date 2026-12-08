@@ -8,6 +8,7 @@ function penguin_load(filename, vertex_format, freeze = true) {
     static VERSION_PRERELEASE           = 0;
     static VERSION_INITIAL_RELEASE      = 1;
     static VERSION_SHAPE_METADATA       = 2;
+    static VERSION_PALETTE_MATERIAL     = 3;
     
     var mesh_cache = { };
     var buffer = -1;
@@ -83,6 +84,11 @@ function penguin_load(filename, vertex_format, freeze = true) {
                 submesh.material.ambient.tex = textures[$ buffer_read(buffer, buffer_string)] ?? -1;
                 submesh.material.specular.tex = textures[$ buffer_read(buffer, buffer_string)] ?? -1;
                 submesh.material.specular.highlight.tex = textures[$ buffer_read(buffer, buffer_string)] ?? -1;
+                
+                if (version >= VERSION_PALETTE_MATERIAL) {
+                    submesh.material.palette = textures[$ buffer_read(buffer, buffer_string)] ?? -1;
+                }
+                
                 buffer_read(buffer, buffer_string);             // alpha map
                 buffer_read(buffer, buffer_string);             // bump map
                 buffer_read(buffer, buffer_string);             // displacement map
