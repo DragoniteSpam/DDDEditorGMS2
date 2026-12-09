@@ -90,7 +90,7 @@ function penguin_load(filename, vertex_format, freeze = true) {
                 
                 if (version >= VERSION_PALETTE_MATERIAL) {
                     submesh.material.palette = sprites[$ buffer_read(buffer, buffer_string)] ?? -1;
-                    submesh.material.palette_index = buffer_read(buffer, buffer_u32);
+                    submesh.material.palette_index = buffer_read(buffer, buffer_s32);
                 }
                 
                 buffer_read(buffer, buffer_string);             // alpha map

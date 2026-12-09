@@ -71,7 +71,7 @@ function MeshSubmesh(source) constructor {
         buffer_write(buffer, buffer_datatype, self.tex_specular_color);
         buffer_write(buffer, buffer_datatype, self.tex_specular_highlight);
         buffer_write(buffer, buffer_datatype, self.tex_palette);
-        buffer_write(buffer, buffer_u32, self.tex_palette_index);
+        buffer_write(buffer, buffer_s32, self.tex_palette_index);
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, "");
