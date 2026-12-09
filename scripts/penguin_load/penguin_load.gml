@@ -32,12 +32,15 @@ function penguin_load(filename, vertex_format, freeze = true) {
         }
         
         var textures = { };
+        // you still need this for palettes with Lorikeet
+        var sprites = { };
         var tex_count = buffer_read(buffer, buffer_u32);
         repeat (tex_count) {
             var name = buffer_read(buffer, buffer_string);
             var guid = buffer_read(buffer, buffer_string);
             if (sprite_get_name(asset_get_index(name)) == name) {
                 textures[$ guid] = sprite_get_texture(asset_get_index(name), 0);
+                sprites[$ guid] = asset_get_index(name);
             }
         }
         
@@ -86,7 +89,8 @@ function penguin_load(filename, vertex_format, freeze = true) {
                 submesh.material.specular.highlight.tex = textures[$ buffer_read(buffer, buffer_string)] ?? -1;
                 
                 if (version >= VERSION_PALETTE_MATERIAL) {
-                    submesh.material.palette = textures[$ buffer_read(buffer, buffer_string)] ?? -1;
+                    submesh.material.palette = sprites[$ buffer_read(buffer, buffer_string)] ?? -1;
+                    submesh.material.palette_index = buffer_read(buffer, buffer_u32);
                 }
                 
                 buffer_read(buffer, buffer_string);             // alpha map

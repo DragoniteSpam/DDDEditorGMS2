@@ -62,6 +62,7 @@ function PenguinMaterial() constructor {
         tex: -1,
     };
     self.palette = -1;
+    self.palette_index = -1;    // -1 will probably be "random"
     self.specular = {
         color: c_white,
         tex: -1,

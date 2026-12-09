@@ -327,7 +327,20 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
             .SetTooltip("Reset the vertex color to white with 100% transparency.")
     ]);
     
-    tab_palette.AddContent(texture_list_general(col1, ew, eh, "Palette:", function(submesh, tex) { submesh.tex_palette = tex; }, function(submesh) { return submesh.tex_palette; }, id_palette));
+    tab_palette.AddContent([
+        texture_list_general(col1, ew, eh, "Palette:", function(submesh, tex) {
+            submesh.tex_palette = tex;
+        }, function(submesh) {
+            return submesh.tex_palette;
+        }, id_palette),
+        new EmuInput(col1, EMU_AUTO, ew, eh, "Palette index:", "-1", "palette index (-1 for default value)", 4, E_InputTypes.INT, function() {
+            var highlighted = Stuff.mesh.GetAllHighlightedSubmeshes();
+            for (var i = 0, n = array_length(highlighted); i < n; i++) {
+                var submesh = highlighted[i];
+                submesh.tex_palette_index = real(self.value);
+            }
+        })
+    ]);
     tab_normal.AddContent(texture_list_general(col1, ew, eh, "Normal map:", function(submesh, tex) { submesh.tex_normal = tex; }, function(submesh) { return submesh.tex_normal; }, id_normal));
     tab_specular_color.AddContent(texture_list_general(col1, ew, eh, "Specular color:", function(submesh, tex) { submesh.tex_specular_color = tex; }, function(submesh) { return submesh.tex_specular_color; }, id_specular_color));
     tab_specular.AddContent(texture_list_general(col1, ew, eh, "Specular highlight map:", function(submesh, tex) { submesh.tex_specular_highlight = tex; }, function(submesh) { return submesh.tex_specular_highlight; }, id_specular_highlight));

@@ -18,6 +18,7 @@ function MeshSubmesh(source) constructor {
     self.tex_specular_color = NULL;
     self.tex_specular_highlight = NULL;
     self.tex_palette = NULL;
+    self.tex_palette_index = -1;    // this will show as "0" in the editor but probably be interpreted as random in the game
     
     // not serialized
     self.editor_visible = true;
@@ -70,6 +71,7 @@ function MeshSubmesh(source) constructor {
         buffer_write(buffer, buffer_datatype, self.tex_specular_color);
         buffer_write(buffer, buffer_datatype, self.tex_specular_highlight);
         buffer_write(buffer, buffer_datatype, self.tex_palette);
+        buffer_write(buffer, buffer_u32, self.tex_palette_index);
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, "");
         buffer_write(buffer, buffer_datatype, "");

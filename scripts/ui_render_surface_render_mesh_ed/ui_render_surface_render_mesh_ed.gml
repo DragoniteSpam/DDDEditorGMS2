@@ -126,7 +126,7 @@ function ui_render_surface_render_mesh_ed(mx, my) {
                         
                         if (tex_palette) {
                             shader_set_uniform_f(u_use_palette, true);
-                            lorikeet_set(tex_palette.picture, 0, 0);
+                            lorikeet_set(tex_palette.picture, max(0, submesh.tex_palette_index) % sprite_get_height(tex_palette.picture), 0);
                         } else {
                             shader_set_uniform_f(u_use_palette, false);
                             lorikeet_reset();
