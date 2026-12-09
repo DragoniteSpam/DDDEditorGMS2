@@ -53,6 +53,39 @@ function ui_render_surface_render_mesh_ed(mx, my) {
     shader_set_uniform_f(shader_get_uniform(shd_ddd, "fogEnd"), CAMERA_ZFAR * 3);
     
     shader_set_uniform_f(shader_get_uniform(shd_ddd, "u_DrawVertexColors"), Settings.mesh.draw_vertex_colors);
+    
+    static u_use_palette = shader_get_uniform(shd_ddd, "u_use_palettes");
+    
+    static lorikeet_set = function(palette_sprite, palette_index = 0, subimage = 0) {
+        var sampler_palette = shader_get_sampler_index(shd_ddd, "samp_lorikeet_Palette");
+        var u_slot_index = shader_get_uniform(shd_ddd, "u_lorikeet_PaletteSlot");
+        var u_slot_palette_size = shader_get_uniform(shd_ddd, "u_lorikeet_PaletteSize");
+        var u_slot_texture_bounds = shader_get_uniform(shd_ddd, "u_lorikeet_TextureBounds");
+        var u_alpha_test = shader_get_uniform(shd_ddd, "u_lorikeet_AlphaTest");
+        var u_alpha_test_ref = shader_get_uniform(shd_ddd, "u_lorikeet_AlphaTestRef");
+        
+        if (shd_ddd != shader_current()) {
+            shader_set(shd_ddd);
+        }
+        
+        texture_set_stage(sampler_palette, sprite_get_texture(palette_sprite, clamp(subimage, 0, sprite_get_number(palette_sprite) - 1)));
+        gpu_set_texfilter_ext(sampler_palette, false);
+        gpu_set_texrepeat_ext(sampler_palette, false);
+        var bounds = sprite_get_uvs(palette_sprite, subimage);
+        bounds[4] *= texture_get_texel_height(sprite_get_texture(palette_sprite, subimage))
+        bounds[5] *= texture_get_texel_width(sprite_get_texture(palette_sprite, subimage))
+        shader_set_uniform_f(u_slot_texture_bounds, bounds[0], bounds[1], bounds[2] - bounds[4], bounds[3] - bounds[5]);
+        shader_set_uniform_f(u_slot_index, palette_index);
+        shader_set_uniform_f(u_slot_palette_size, sprite_get_width(palette_sprite), sprite_get_height(palette_sprite));
+        shader_set_uniform_f(u_alpha_test, gpu_get_alphatestenable());
+        shader_set_uniform_f(u_alpha_test_ref, gpu_get_alphatestref() / 255);
+    };
+    
+    static lorikeet_reset = function() {
+        var sampler_palette = shader_get_sampler_index(shd_ddd, "samp_lorikeet_Palette");
+        gpu_set_texfilter_ext(sampler_palette, false);
+    }
+    
     #endregion
     
     wireframe_enable(Settings.mesh.wireframe_alpha);
@@ -82,10 +115,21 @@ function ui_render_surface_render_mesh_ed(mx, my) {
                     
                     var submesh_tex = -1;
                     if (Settings.mesh.draw_textures) {
-                        if (guid_get(submesh.tex_base)) {
-                            submesh_tex = sprite_get_texture(guid_get(submesh.tex_base).picture, 0);
+                        var tex_base = guid_get(submesh.tex_base);
+                        var tex_palette = guid_get(submesh.tex_palette);
+                        
+                        if (tex_base) {
+                            submesh_tex = sprite_get_texture(tex_base.picture, 0);
                         } else if (submesh.tex_base != NULL) {
                             submesh_tex = TEX_MISSING;
+                        }
+                        
+                        if (tex_palette) {
+                            shader_set_uniform_f(u_use_palette, true);
+                            lorikeet_set(tex_palette.picture, 0, 0);
+                        } else {
+                            shader_set_uniform_f(u_use_palette, false);
+                            lorikeet_reset();
                         }
                     }
                     if (submesh.vbuffer) vertex_submit(submesh.vbuffer, pr_trianglelist, submesh_tex);

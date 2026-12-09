@@ -15,7 +15,7 @@ function export_vb(base_filename, mesh, format_type) {
 
 function export_derg(base_filename, mesh_array, format_type) {
     static HEADER = "dergxmachina";
-    static VERSION = 2;
+    static VERSION = 3;
     
     var buffer = buffer_create(163384, buffer_grow, 1);
     buffer_write(buffer, buffer_string, HEADER);

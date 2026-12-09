@@ -122,8 +122,41 @@ uniform vec4 u_MaterialColor;
 #define ALPHA_REF 0.2
 #define WIRE_ALPHA 1.0
 
+#region Lorikeet
+uniform sampler2D samp_lorikeet_Palette;
+uniform vec4 u_lorikeet_TextureBounds;
+uniform float u_lorikeet_PaletteSlot;
+uniform vec2 u_lorikeet_PaletteSize;
+
+uniform float u_use_palettes;
+
+vec4 GetLorikeetColor(vec4 data) {
+    if (u_use_palettes > 0.0) {
+        // this would be easier with texture filtering enabled, but i only want
+        // it on the vertical axis, horizontal filtering would make a mess
+        vec2 textureBoundsBase = u_lorikeet_TextureBounds.xy;
+        vec2 textureBoundsExtends = u_lorikeet_TextureBounds.zw;
+    
+        float index = floor(data.r * u_lorikeet_PaletteSize.x + 0.1);
+        if (index >= 128.0) {
+            index += 1.0;
+        }
+        float h = (index + 0.5) / u_lorikeet_PaletteSize.x;
+        vec2 uv = textureBoundsBase + vec2(h, mod(clamp(u_lorikeet_PaletteSlot + 0.5, 0.0, u_lorikeet_PaletteSize.y), u_lorikeet_PaletteSize.y) / u_lorikeet_PaletteSize.y) * (textureBoundsExtends - textureBoundsBase);
+    
+        vec4 sampled = texture2D(samp_lorikeet_Palette, uv);
+        sampled.a *= data.a;
+        return sampled;
+    } else {
+        return data;
+    }
+}
+#endregion
+
 void main() {
     vec4 diffuseColor = texture2D(gm_BaseTexture, v_vTexcoord);
+    diffuseColor = GetLorikeetColor(diffuseColor);
+    
     vec4 color = v_vColour * diffuseColor * u_MaterialColor;
     float sourceAlpha = color.a;
     
