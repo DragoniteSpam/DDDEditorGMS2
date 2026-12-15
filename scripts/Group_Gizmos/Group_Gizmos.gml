@@ -165,11 +165,21 @@ function GizmoSystem() constructor {
         matrix_get(matrix_projection, proj_mat);
         
         static editor_gizmo_translate = function(selected, delta, delta_threshold, callback_translate, scale = 1) {
-            var rounded_delta = (delta_threshold > 0)
-                ? delta.Div(delta_threshold / scale).Floor().Mul(delta_threshold / scale)
-                : delta;
-            
+            // doing the rounding operation with negatives means you skip
+            // numbers, so instead do the operation on the positive values and
+            // then re-apply the signs later
+            var signx = sign(delta.x);
+            var signy = sign(delta.y);
+            var signz = sign(delta.z);
             var abs_delta = delta.Abs();
+            
+            var rounded_delta = (delta_threshold > 0)
+                ? abs_delta.Div(delta_threshold / scale).Floor().Mul(delta_threshold / scale)
+                : abs_delta;
+            
+            rounded_delta.x *= signx;
+            rounded_delta.y *= signy;
+            rounded_delta.z *= signz;
             
             switch (self.selected_gizmo) {
                 case EditorGizmos.X: {
