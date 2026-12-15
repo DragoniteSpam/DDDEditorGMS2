@@ -88,26 +88,28 @@ function Camera(x, y, z, xto, yto, zto, xup, yup, zup, fov, znear, zfar, callbac
         var yspeed = 0;
         var zspeed = 0;
         
-        if (keyboard_check(vk_up) || keyboard_check(ord("W"))) {
-            xspeed += dcos(self.direction) * mspd;
-            yspeed -= dsin(self.direction) * mspd;
-            zspeed -= dsin(self.pitch) * mspd;
-        }
-        
-        if (keyboard_check(vk_down) || keyboard_check(ord("S"))) {
-            xspeed -= dcos(self.direction) * mspd;
-            yspeed += dsin(self.direction) * mspd;
-            zspeed += dsin(self.pitch) * mspd;
-        }
-        
-        if (keyboard_check(vk_left) || keyboard_check(ord("A"))) {
-            xspeed -= dsin(self.direction) * mspd;
-            yspeed -= dcos(self.direction) * mspd;
-        }
-        
-        if (keyboard_check(vk_right) || keyboard_check(ord("D"))) {
-            xspeed += dsin(self.direction) * mspd;
-            yspeed += dcos(self.direction) * mspd;
+        if (instanceof(EmuActiveElement) != "EmuInput") {
+            if (keyboard_check(vk_up) || keyboard_check(ord("W"))) {
+                xspeed += dcos(self.direction) * mspd;
+                yspeed -= dsin(self.direction) * mspd;
+                zspeed -= dsin(self.pitch) * mspd;
+            }
+            
+            if (keyboard_check(vk_down) || keyboard_check(ord("S"))) {
+                xspeed -= dcos(self.direction) * mspd;
+                yspeed += dsin(self.direction) * mspd;
+                zspeed += dsin(self.pitch) * mspd;
+            }
+            
+            if (keyboard_check(vk_left) || keyboard_check(ord("A"))) {
+                xspeed -= dsin(self.direction) * mspd;
+                yspeed -= dcos(self.direction) * mspd;
+            }
+            
+            if (keyboard_check(vk_right) || keyboard_check(ord("D"))) {
+                xspeed += dsin(self.direction) * mspd;
+                yspeed += dcos(self.direction) * mspd;
+            }
         }
         
         if (CONTROL_3D_LOOK_DOWN) {
