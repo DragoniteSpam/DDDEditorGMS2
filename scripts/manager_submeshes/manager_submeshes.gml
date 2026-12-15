@@ -61,7 +61,7 @@ function dialog_create_mesh_submesh(mesh) {
                 return;
             }
             
-            for (var i = 0, n = array_length(selection); i < n; i++) {
+            for (var i = array_length(selection) - 1; i >= 0; i--) {
                 mesh.RemoveSubmesh(selection[i]);
             }
             
