@@ -173,7 +173,11 @@ function EditorGraphics() constructor {
         shader_set(shd_basic_colors);
         vertex_submit(self.axes, pr_trianglelist, -1);
         matrix_set(matrix_world, matrix_build_identity());
-        shader_set(shader);
+        if (shader != -1) {
+            shader_set(shader);
+        } else {
+            shader_reset();
+        }
     };
     
     self.DrawAxesCentered = function(x = 0, y = 0, z = 0, xr = 0, yr = 0, zr = 0, xs = 1, ys = 1, zs = 1) {
