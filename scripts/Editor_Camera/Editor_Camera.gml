@@ -43,7 +43,7 @@ function Camera(x, y, z, xto, yto, zto, xup, yup, zup, fov, znear, zfar, callbac
     self.run_fov_active = 1;
     self.running = false;
     
-    self.view_mat = undefined;
+    self.view_mat = matrix_build_identity();
     self.proj_mat = undefined;
     
     self.skybox = -1;

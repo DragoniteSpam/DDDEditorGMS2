@@ -548,7 +548,7 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     };
     
     self.DrawTerrain = function() {
-        self.terrain.RenderShadowmaps();
+        self.terrain.RenderShadowmaps(self.camera.view_mat);
         
         self.DrawDepth();
         

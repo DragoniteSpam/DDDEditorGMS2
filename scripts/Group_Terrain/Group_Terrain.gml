@@ -163,7 +163,7 @@ function Terrain(w, h) constructor {
         }
     };
     
-    static RenderShadowmaps = function(shadowmap_size, view_mat, proj_mat) {
+    static RenderShadowmaps = function(view_mat) {
         shader_set(shd_terrain_shadowmap);
         
         static u_world_offset = shader_get_uniform(shd_terrain_shadowmap, "u_WorldOffset");
@@ -184,8 +184,8 @@ function Terrain(w, h) constructor {
             	gpu_set_zwriteenable(true);
             	
             	ddd_matrices_build_directional_light(-1, -1, -1, view_mat, cascade.proj_mat, -250, cascade.matrices);
-            	matrix_set(matrix_view, self.matrices.view_matrix);
-            	matrix_set(matrix_projection, self.matrices.proj_matrix);
+            	matrix_set(matrix_view, cascade.matrices.view_matrix);
+            	matrix_set(matrix_projection, cascade.matrices.proj_matrix);
             	
                 //var cutoff = Settings.terrain.view_distance;
                 for (var xx = 0; xx < self.w; xx += TERRAIN_INTERNAL_CHUNK_SIZE) {
