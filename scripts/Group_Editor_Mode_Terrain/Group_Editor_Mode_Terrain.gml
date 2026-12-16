@@ -548,13 +548,13 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     };
     
     self.DrawTerrain = function() {
+        gpu_set_zwriteenable(true);
+        gpu_set_ztestenable(true);
         self.terrain.RenderShadowmaps(self.camera.view_mat);
         
         self.DrawDepth();
         
         draw_set_color(c_white);
-        gpu_set_zwriteenable(true);
-        gpu_set_ztestenable(true);
         gpu_set_cullmode(Settings.view.backface ? cull_noculling : cull_counterclockwise);
         
         self.camera.SetProjection();

@@ -69,7 +69,7 @@ function Terrain(w, h) constructor {
         static u_tex_tile_size = shader_get_uniform(shd_terrain, "u_TexTileSize");
         static u_tex_tile_half_texel_size = shader_get_uniform(shd_terrain, "u_TexTileHalfTexelSize");
         static samp_texture_blend = shader_get_sampler_index(shd_terrain, "samp_texture_blend");
-        static samp_tex_color = shader_get_sampler_index(shd_terrain, "u_TexColor");
+        static samp_tex_color = shader_get_sampler_index(shd_terrain, "samp_tex_color");
         
         shader_set(shd_terrain);
         
@@ -167,15 +167,19 @@ function Terrain(w, h) constructor {
         shader_set(shd_terrain_shadowmap);
         
         static u_world_offset = shader_get_uniform(shd_terrain_shadowmap, "u_WorldOffset");
-        static u_terrain_size = shader_get_uniform(shd_terrain_shadowmap, "u_TerrainSize");
-        static samp_heightmap = shader_get_uniform(shd_terrain_shadowmap, "samp_heightmap");
+        static u_terrain_size_v = shader_get_uniform(shd_terrain_shadowmap, "u_TerrainSizeV");
+        static u_terrain_size_f = shader_get_uniform(shd_terrain_shadowmap, "u_TerrainSizeF");
+        static samp_heightmap = shader_get_sampler_index(shd_terrain_shadowmap, "samp_heightmap");
+        static samp_color = shader_get_sampler_index(shd_terrain_shadowmap, "samp_color");
         
-        shader_set_uniform_f(u_terrain_size, self.w, self.h);
+        shader_set_uniform_f(u_terrain_size_v, self.w, self.h);
+        shader_set_uniform_f(u_terrain_size_f, self.w, self.h);
         texture_set_stage_vs(samp_heightmap, surface_get_texture(self.height.surface));// color stuff
+        texture_set_stage(samp_color, surface_get_texture(self.color.surface));
         
         for (var i = 0, n = array_length(self.shadow_cascades); i < n; i++) {
             var cascade = self.shadow_cascades[i];
-            cascade.surface = surface_validate(cascade.surface, cascade.size, cascade.size);
+            cascade.surface = surface_validate(cascade.surface, cascade.size, cascade.size, false);
             
             surface_set_target(cascade.surface);
             
@@ -196,7 +200,7 @@ function Terrain(w, h) constructor {
                         
                         //var chunk_distance = camera.DistanceTo2D(cx, cy);
                         
-                        if (!sphere_is_visible(cx, cy, 0, TERRAIN_INTERNAL_CHUNK_SIZE * 1.5)) continue;
+                        //if (!sphere_is_visible(cx, cy, 0, TERRAIN_INTERNAL_CHUNK_SIZE * 1.5)) continue;
                         
                         //var lod_level = min(chunk_distance div cutoff, max_lod_level);
                         var lod_level = 1;

@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_debug_depth",
+  "name":"shd_debug_depth",
+  "parent":{
+    "name":"Utility",
+    "path":"folders/Shaders/Utility.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

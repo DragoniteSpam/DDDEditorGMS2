@@ -562,6 +562,7 @@
     {"name":"sh_spart_sec","order":2,"path":"shaders/sh_spart_sec/sh_spart_sec.yy",},
     {"name":"shd_basic_colors","order":2,"path":"shaders/shd_basic_colors/shd_basic_colors.yy",},
     {"name":"shd_bounding_box","order":4,"path":"shaders/shd_bounding_box/shd_bounding_box.yy",},
+    {"name":"shd_debug_depth","order":12,"path":"shaders/shd_debug_depth/shd_debug_depth.yy",},
     {"name":"shd_emu_color_buckets","order":3,"path":"shaders/shd_emu_color_buckets/shd_emu_color_buckets.yy",},
     {"name":"shd_gizmos","order":1,"path":"shaders/shd_gizmos/shd_gizmos.yy",},
     {"name":"shd_solid_color","order":1,"path":"shaders/shd_solid_color/shd_solid_color.yy",},

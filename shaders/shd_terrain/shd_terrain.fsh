@@ -30,7 +30,7 @@ void WaterFog(inout vec4 baseColor) {
 }
 
 uniform sampler2D u_TexLookup;
-uniform sampler2D u_TexColor;
+uniform sampler2D samp_tex_color;
 uniform vec2 u_TexTileSize;
 uniform sampler2D samp_texture_blend;
 
@@ -130,7 +130,7 @@ void main() {
         vec4 textureSamplerUV = texture2D(u_TexLookup, worldTextureUV);
         vec4 sampled_front = texture2D(gm_BaseTexture, textureSamplerUV.rg + v_LocalTextureCoord);
         vec4 sampled_back = texture2D(gm_BaseTexture, textureSamplerUV.ba + v_LocalTextureCoord);
-        vec4 sampled_color = texture2D(u_TexColor, worldTextureUV);
+        vec4 sampled_color = texture2D(samp_tex_color, worldTextureUV);
         vec4 sampled_texture_blend = texture2D(samp_texture_blend, worldTextureUV);
         
         vec4 sampled = mix(sampled_back, sampled_front, sampled_texture_blend.r);
