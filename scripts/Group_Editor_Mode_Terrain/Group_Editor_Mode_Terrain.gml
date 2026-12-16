@@ -548,6 +548,8 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     };
     
     self.DrawTerrain = function() {
+        self.terrain.RenderShadowmaps();
+        
         self.DrawDepth();
         
         draw_set_color(c_white);

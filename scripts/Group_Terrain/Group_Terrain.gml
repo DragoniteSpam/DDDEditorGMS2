@@ -26,6 +26,19 @@ function Terrain(w, h) constructor {
         blend_enable: false
     }));
     
+    static shadow_cascade_data = function(size, proj_mat) constructor {
+        self.size = size;
+        self.proj_mat = proj_mat;
+        self.surface = -1;
+        self.matrices = { };
+    };
+    
+    self.shadow_cascades = [
+        new shadow_cascade_data(2048, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 1, 250)),
+        new shadow_cascade_data(1024, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 250, 1000)),
+        new shadow_cascade_data(1024, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 1000, 4000))
+    ];
+    
     self.Validate();
     
     static Validate = function() {
@@ -54,6 +67,7 @@ function Terrain(w, h) constructor {
         static u_terrain_size = shader_get_uniform(shd_terrain, "u_TerrainSize");
         static samp_heightmap = shader_get_sampler_index(shd_terrain, "samp_heightmap");
         static u_tex_tile_size = shader_get_uniform(shd_terrain, "u_TexTileSize");
+        static u_tex_tile_half_texel_size = shader_get_uniform(shd_terrain, "u_TexTileHalfTexelSize");
         static samp_texture_blend = shader_get_sampler_index(shd_terrain, "samp_texture_blend");
         static samp_tex_color = shader_get_sampler_index(shd_terrain, "u_TexColor");
         
@@ -63,6 +77,7 @@ function Terrain(w, h) constructor {
         
         shader_set_uniform_f(u_terrain_size, self.w, self.h);
         shader_set_uniform_f(u_tex_tile_size, 0.25, 0.25);
+        shader_set_uniform_f(u_tex_tile_half_texel_size, 1 / 2 / sprite_get_width(main_texture), 1 / 2 / sprite_get_height(main_texture));
         texture_set_stage_vs(samp_heightmap, surface_get_texture(self.height.surface));// color stuff
         texture_set_stage(samp_texture_blend, surface_get_texture(self.texture_blend.surface));
         texture_set_stage(samp_tex_color, surface_get_texture(self.color.surface));
@@ -148,6 +163,68 @@ function Terrain(w, h) constructor {
         }
     };
     
+    static RenderShadowmaps = function(shadowmap_size, view_mat, proj_mat) {
+        shader_set(shd_terrain_shadowmap);
+        
+        static u_world_offset = shader_get_uniform(shd_terrain_shadowmap, "u_WorldOffset");
+        static u_terrain_size = shader_get_uniform(shd_terrain_shadowmap, "u_TerrainSize");
+        static samp_heightmap = shader_get_uniform(shd_terrain_shadowmap, "samp_heightmap");
+        
+        shader_set_uniform_f(u_terrain_size, self.w, self.h);
+        texture_set_stage_vs(samp_heightmap, surface_get_texture(self.height.surface));// color stuff
+        
+        for (var i = 0, n = array_length(self.shadow_cascades); i < n; i++) {
+            var cascade = self.shadow_cascades[i];
+            cascade.surface = surface_validate(cascade.surface, cascade.size, cascade.size);
+            
+            surface_set_target(cascade.surface);
+            
+            	draw_clear(c_black);
+            	gpu_set_ztestenable(true);
+            	gpu_set_zwriteenable(true);
+            	
+            	ddd_matrices_build_directional_light(-1, -1, -1, view_mat, cascade.proj_mat, -250, cascade.matrices);
+            	matrix_set(matrix_view, self.matrices.view_matrix);
+            	matrix_set(matrix_projection, self.matrices.proj_matrix);
+            	
+                //var cutoff = Settings.terrain.view_distance;
+                for (var xx = 0; xx < self.w; xx += TERRAIN_INTERNAL_CHUNK_SIZE) {
+                    for (var yy = 0; yy < self.h; yy += TERRAIN_INTERNAL_CHUNK_SIZE) {
+                        // the center of the tile - used for figuring out what you can see
+                        var cx = xx + TERRAIN_INTERNAL_CHUNK_SIZE / 2;
+                        var cy = yy + TERRAIN_INTERNAL_CHUNK_SIZE / 2;
+                        
+                        //var chunk_distance = camera.DistanceTo2D(cx, cy);
+                        
+                        if (!sphere_is_visible(cx, cy, 0, TERRAIN_INTERNAL_CHUNK_SIZE * 1.5)) continue;
+                        
+                        //var lod_level = min(chunk_distance div cutoff, max_lod_level);
+                        var lod_level = 1;
+                        /*
+                        var neighbor_use_lod_zero =
+                            (camera.DistanceTo2D(cx - TERRAIN_INTERNAL_CHUNK_SIZE, cy - TERRAIN_INTERNAL_CHUNK_SIZE) <= cutoff) ||
+                            (camera.DistanceTo2D(cx + TERRAIN_INTERNAL_CHUNK_SIZE, cy - TERRAIN_INTERNAL_CHUNK_SIZE) <= cutoff) ||
+                            (camera.DistanceTo2D(cx - TERRAIN_INTERNAL_CHUNK_SIZE, cy + TERRAIN_INTERNAL_CHUNK_SIZE) <= cutoff) ||
+                            (camera.DistanceTo2D(cx + TERRAIN_INTERNAL_CHUNK_SIZE, cy + TERRAIN_INTERNAL_CHUNK_SIZE) <= cutoff);
+                        
+                        if (neighbor_use_lod_zero) {
+                            lod_level = 0;
+                        }
+                        */
+                        shader_set_uniform_f(u_world_offset, xx, yy);
+                        vertex_submit(patches[lod_level], pr_trianglelist, -1);
+                    }
+                }
+            	
+            	gpu_set_ztestenable(false);
+            	gpu_set_zwriteenable(false);
+            
+            surface_reset_target();
+        }
+        
+        shader_reset();
+    }
+    
     static Destroy = function() {
         if (surface_exists(self.surface)) {
             surface_free(self.surface);
@@ -156,6 +233,9 @@ function Terrain(w, h) constructor {
         self.color.Destroy();
         self.texture_blend.Destroy();
         self.texture.Destroy();
+        array_foreach(self.shadow_cascades, function(cascade) {
+            surface_free(cascade.surface);
+        });
     };
     
     #region Actions

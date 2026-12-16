@@ -15,6 +15,7 @@ uniform vec2 u_WorldOffset;
 uniform sampler2D samp_heightmap;
 
 uniform vec2 u_TexTileSize;
+uniform vec2 u_TexTileHalfTexelSize;
 
 varying float v_LightDistance;
 varying vec2 v_ShadowTexcoord;
@@ -31,7 +32,7 @@ void main() {
     v_Barycentric = in_Colour.rgb;
     // vertices whose position is an integer are on the top-left side of a tile,
     // vertices whose position is like 1.1 or something are on the bottom-right
-    v_LocalTextureCoord = sign(fract(in_Position)) * u_TexTileSize;
+    v_LocalTextureCoord = mix(u_TexTileHalfTexelSize, u_TexTileSize - u_TexTileHalfTexelSize, sign(fract(in_Position)));
     
     // the triangle internal texture offset gets squeezed into the fractional part of the Y coordinate, also
     //  - (U + tile size) coordinate: 0.25
