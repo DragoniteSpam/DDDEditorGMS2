@@ -68,7 +68,6 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         var color_code = self.GetTextureColorCode();
         self.terrain.texture.SetBrush(self.brush_sprites[Settings.terrain.tile_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE)
         self.terrain.texture.SetShader(shd_terrain_paint_texture);
-        gpu_set_blendenable(false);
         
         if (dir > 0) {
             shader_set_uniform_f(u_texture_data, u, v, 0, 0);
@@ -79,16 +78,12 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         }
         
         self.terrain.texture.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, c_white, 1);
-        gpu_set_blendenable(true);
         
         gpu_set_colourwriteenable(true, true, true, true);
-        gpu_set_blendmode(bm_normal);
         
-        self.terrain.texture_blend.SetBrush(self.brush_sprites[Settings.terrain.tile_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE)
-        //self.terrain.texture_blend.SetShader(shd_terrain_paint_texture_alpha);
-        //self.terrain.texture_blend.SetBlendMode((dir > 0) ? bm_add : bm_subtract);
-        //self.terrain.texture_blend.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, dir > 0 ? c_white : c_black, Settings.terrain.paint_strength * Stuff.dt);
-        self.terrain.texture_blend.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, dir > 0 ? c_white : c_black, 1);
+        self.terrain.texture_blend.SetBrush(self.brush_sprites[Settings.terrain.tile_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE);
+        self.terrain.texture_blend.SetShader(shd_terrain_paint);    // this is really just a passthrough shader, and we're really just painting with one color
+        self.terrain.texture_blend.Paint(position.x, position.y, Settings.terrain.tile_brush_radius, dir > 0 ? c_white : c_black, Settings.terrain.tile_brush_strength * Stuff.dt);
         
         gpu_set_colourwriteenable(true, true, true, true);
     };
@@ -309,6 +304,9 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     Settings.terrain.tile_brush_x = Settings.terrain[$ "tile_brush_x"] ?? TERRAIN_DEF_TEX_BRUSH_X;
     Settings.terrain.tile_brush_y = Settings.terrain[$ "tile_brush_y"] ?? TERRAIN_DEF_TEX_BRUSH_Y;
     Settings.terrain.tile_brush_size = Settings.terrain[$ "tile_brush_size"] ?? TERRAIN_DEF_TEX_BRUSH_SIZE;
+    Settings.terrain.tile_brush_strength = Settings.terrain[$ "tile_brush_strength"] ?? TERRAIN_DEF_TEX_BRUSH_STRENGTH;
+    Settings.terrain.tile_brush_strength_min = TERRAIN_DEF_TEX_BRUSH_STRENGTH_MIN;
+    Settings.terrain.tile_brush_strength_max = TERRAIN_DEF_TEX_BRUSH_STRENGTH_MAX;
     // paint settings
     Settings.terrain.paint_brush_min = TERRAIN_DEF_PAINT_BRUSH_MIN;
     Settings.terrain.paint_brush_max = TERRAIN_DEF_PAINT_BRUSH_MAX;
@@ -640,7 +638,7 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         
         editor_gui_button(spr_camera_icons, 2, 16, window_get_height() - 48, 0, 0, null, function() {
             self.camera.Reset();
-        });
+        }, "");
     };
     #endregion
     

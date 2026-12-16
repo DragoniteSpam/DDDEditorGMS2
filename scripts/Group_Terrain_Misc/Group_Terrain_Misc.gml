@@ -13,13 +13,13 @@ function terrain_create_patch(size, res) {
         for (var j = 0; j < size; j += res) {
             vertex_position(vb, i, j);
             vertex_colour(vb, c_red, 1);
-            vertex_position(vb, i + res, j);
+            vertex_position(vb, i + res + 0.1, j);
             vertex_colour(vb, c_lime, 1);
-            vertex_position(vb, i + res, j + res);
+            vertex_position(vb, i + res + 0.1, j + res + 0.1);
             vertex_colour(vb, c_blue, 1);
-            vertex_position(vb, i + res, j + res);
+            vertex_position(vb, i + res + 0.1, j + res + 0.1);
             vertex_colour(vb, c_blue, 1);
-            vertex_position(vb, i, j + res);
+            vertex_position(vb, i, j + res + 0.1);
             vertex_colour(vb, c_lime, 1);
             vertex_position(vb, i, j);
             vertex_colour(vb, c_red, 1);

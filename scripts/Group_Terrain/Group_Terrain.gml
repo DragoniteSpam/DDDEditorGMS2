@@ -53,6 +53,7 @@ function Terrain(w, h) constructor {
         static u_world_offset = shader_get_uniform(shd_terrain, "u_WorldOffset");
         static u_terrain_size = shader_get_uniform(shd_terrain, "u_TerrainSize");
         static samp_heightmap = shader_get_sampler_index(shd_terrain, "samp_heightmap");
+        static u_tex_tile_size = shader_get_uniform(shd_terrain, "u_TexTileSize");
         static samp_texture_blend = shader_get_sampler_index(shd_terrain, "samp_texture_blend");
         static samp_tex_color = shader_get_sampler_index(shd_terrain, "u_TexColor");
         
@@ -61,6 +62,7 @@ function Terrain(w, h) constructor {
         var main_texture = Stuff.terrain.texture_image;
         
         shader_set_uniform_f(u_terrain_size, self.w, self.h);
+        shader_set_uniform_f(u_tex_tile_size, 0.25, 0.25);
         texture_set_stage_vs(samp_heightmap, surface_get_texture(self.height.surface));// color stuff
         texture_set_stage(samp_texture_blend, surface_get_texture(self.texture_blend.surface));
         texture_set_stage(samp_tex_color, surface_get_texture(self.color.surface));
