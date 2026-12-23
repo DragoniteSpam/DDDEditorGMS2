@@ -71,6 +71,16 @@ function Terrain(w, h) constructor {
         static samp_texture_blend = shader_get_sampler_index(shd_terrain, "samp_texture_blend");
         static samp_tex_color = shader_get_sampler_index(shd_terrain, "samp_tex_color");
         
+        static u_use_shadows = shader_get_uniform(shd_terrain, "u_use_shadows");
+        
+        static u_shadow_bias = shader_get_uniform(shd_terrain, "u_shadow_bias");
+        static samp_shadowmap = array_create_ext(3, function(index) {
+            return shader_get_sampler_index(shd_terrain, $"samp_shadowmap_{index}");
+        });
+        
+        static u_lightViewMat = shader_get_uniform(shd_terrain, "u_lightViewMat");
+        static u_lightProjMat = shader_get_uniform(shd_terrain, "u_lightProjMat");
+        
         shader_set(shd_terrain);
         
         var main_texture = Stuff.terrain.texture_image;
@@ -82,6 +92,22 @@ function Terrain(w, h) constructor {
         texture_set_stage(samp_texture_blend, surface_get_texture(self.texture_blend.surface));
         texture_set_stage(samp_tex_color, surface_get_texture(self.color.surface));
         
+        /* maybe i'll get this working someday
+        shader_set_uniform_f(u_shadow_bias, 0.001);
+        
+        var view_mat_array = [];
+        var proj_mat_array = [];
+        
+        for (var i = 0, n = array_length(self.shadow_cascades); i < n; i++) {
+            view_mat_array = array_concat(view_mat_array, self.shadow_cascades[i].matrices.view_matrix);
+            proj_mat_array = array_concat(proj_mat_array, self.shadow_cascades[i].matrices.proj_matrix);
+            texture_set_stage(samp_shadowmap[i], surface_get_texture(self.shadow_cascades[i].surface));
+        };
+        
+        shader_set_uniform_f_array(u_lightViewMat, view_mat_array);
+        shader_set_uniform_f_array(u_lightProjMat, proj_mat_array);
+        shader_set_uniform_f(u_use_shadows, false);
+        */
         var stats = Stuff.terrain.stats;
         var camera = Stuff.terrain.camera;
         var max_lod_level = array_length(patches) - 1;
@@ -164,6 +190,9 @@ function Terrain(w, h) constructor {
     };
     
     static RenderShadowmaps = function(view_mat) {
+        // maybe i'll get this working someday
+        return;
+        // feather ignore once gm2047
         shader_set(shd_terrain_shadowmap);
         
         static u_world_offset = shader_get_uniform(shd_terrain_shadowmap, "u_WorldOffset");

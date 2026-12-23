@@ -21,8 +21,25 @@ varying float v_LightDistance;
 varying vec2 v_ShadowTexcoord;
 varying vec2 v_LocalTextureCoord;
 
-void main() {
+#define SHADOW_CASCADES 3
+uniform mat4 u_lightViewMat[SHADOW_CASCADES];
+uniform mat4 u_lightProjMat[SHADOW_CASCADES];
+varying vec3 v_ShadowCoords[SHADOW_CASCADES];
+
+vec3 CorrectShadowCoords(vec3 texcoord)
+{
+    //Normalize x/y coordinate
+    texcoord.xy = 0.5*texcoord.xy + 0.5;
     
+    #if defined(_YY_HLSL11_) || defined(_YY_PSSL_)
+        //Flip the y-axis on normative platforms
+        texcoord.y = 1.0 - texcoord.y;
+    #endif
+    
+    return texcoord;
+}
+
+void main() {
     v_WorldPosition = vec4(floor(in_Position) + u_WorldOffset, 0, 1);
     v_WorldPosition.z = texture2DLod(samp_heightmap, v_WorldPosition.xy / u_TerrainSize, 0.0).r;
     v_FragDistance = length((gm_Matrices[MATRIX_WORLD_VIEW] * v_WorldPosition).xyz);
@@ -47,4 +64,10 @@ void main() {
     v_LightDistance = screenSpace.z / screenSpace.w;
     v_ShadowTexcoord = ((screenSpace.xy / screenSpace.w) * 0.5) + 0.5;
     */
+    
+	for (int i = 0; i < SHADOW_CASCADES; i++) {
+        vec4 cameraSpace = u_lightViewMat[i] * v_WorldPosition;
+        vec4 screenSpace = u_lightProjMat[i] * cameraSpace;
+        v_ShadowCoords[i] = CorrectShadowCoords(screenSpace.xyz / screenSpace.w);
+    }
 }

@@ -119,11 +119,54 @@ void DrawUpwardHightlightDither(inout vec3 base, in vec3 norm) {
 }
 #endregion
 
+#region shadow stuff
+#define SHADOW_CASCADES 3
+uniform sampler2D samp_shadowmap_0;
+uniform sampler2D samp_shadowmap_1;
+uniform sampler2D samp_shadowmap_2;
+varying vec3 v_ShadowCoords[SHADOW_CASCADES];
+uniform float u_shadow_bias;
+uniform float u_use_shadows;
+float SampleShadowmap(sampler2D sampler, vec2 texcoord)
+{
+    #if defined(_YY_HLSL11_) || defined(_YY_PSSL_)
+        return texture2D(sampler, texcoord).r;
+    #else
+        return 2.0*texture2D(sampler, texcoord).r - 1.0;
+    #endif
+}
+#endregion
+
 void main() {
     vec3 normal = normalize(cross(dFdx(v_WorldPosition.xyz), dFdy(v_WorldPosition.xyz)));
     float NdotL = clamp(dot(normal, u_LightDirection.xyz) * u_LightDirection.w, 0.0, 1.0);
     NdotL = texture2D(s_ShadingGradient, vec2(NdotL, 0)).r;
     float NdotLSecondary = clamp(dot(normal, u_LightDirectionSecondary.xyz) * u_LightDirectionSecondary.w, 0.0, 1.0);
+    
+    vec3 lightColor = u_LightAmbientColor + (max(0.0, NdotL) + max(0.0, NdotLSecondary));
+    
+    /*if (u_LightShadows == 1.0) {
+        float depthValue = fromDepthColor(texture2D(s_DepthTexture, v_ShadowTexcoord));
+        float depth_bias = 0.005 * tan(acos(NdotL));
+        if (v_LightDistance > depthValue + depth_bias) {
+            gl_FragColor.rgb *= u_LightAmbientColor;
+        }
+    }*/
+    
+    if (u_use_shadows > 0.0) {
+        float shadowmap_values[SHADOW_CASCADES];
+        shadowmap_values[0] = SampleShadowmap(samp_shadowmap_0, v_ShadowCoords[0].xy);
+        shadowmap_values[1] = SampleShadowmap(samp_shadowmap_1, v_ShadowCoords[1].xy);
+        shadowmap_values[2] = SampleShadowmap(samp_shadowmap_2, v_ShadowCoords[2].xy);
+        
+        for (int i = 0; i < SHADOW_CASCADES; i++) {
+        	if (v_ShadowCoords[i] == clamp(v_ShadowCoords[i], 0.0, 1.0)) {
+        	    if (v_ShadowCoords[i].z > shadowmap_values[i] + u_shadow_bias) {
+        	        lightColor = u_LightAmbientColor;
+        	    }
+        	}
+        }
+    }
     
     if (u_OptViewData == DATA_DIFFUSE) {
         vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
@@ -136,8 +179,7 @@ void main() {
         vec4 sampled = mix(sampled_back, sampled_front, sampled_texture_blend.r);
         vec4 color = vec4(sampled_color.rgb, 1) * sampled;
         
-        vec3 accumulatedColor = u_LightAmbientColor + (max(0.0, NdotL) + max(0.0, NdotLSecondary));
-        color.rgb *= accumulatedColor;
+        color.rgb *= lightColor;
         
         CommonFog(color);
         WaterFog(color);
@@ -157,14 +199,6 @@ void main() {
     } else {
         gl_FragColor = vec4(1);
     }
-    
-    /*if (u_LightShadows == 1.0) {
-        float depthValue = fromDepthColor(texture2D(s_DepthTexture, v_ShadowTexcoord));
-        float depth_bias = 0.005 * tan(acos(NdotL));
-        if (v_LightDistance > depthValue + depth_bias) {
-            gl_FragColor.rgb *= u_LightAmbientColor;
-        }
-    }*/
     
     DrawCursor(gl_FragColor.rgb, v_WorldPosition.xy);
     
