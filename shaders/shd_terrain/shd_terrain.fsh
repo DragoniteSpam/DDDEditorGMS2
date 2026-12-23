@@ -152,13 +152,14 @@ void main() {
     }
     
     vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
+    vec4 textureSamplerUV = texture2D(samp_tex, worldTextureUV);
+    
+    vec4 sampled_texture_blend = texture2D(samp_texture_blend, worldTextureUV);
     
     if (u_OptViewData == DATA_DIFFUSE) {
-        vec4 textureSamplerUV = texture2D(samp_tex, worldTextureUV);
         vec4 sampled_front = texture2D(gm_BaseTexture, textureSamplerUV.rg + v_LocalTextureCoord);
         vec4 sampled_back = texture2D(gm_BaseTexture, textureSamplerUV.ba + v_LocalTextureCoord);
         vec4 sampled_color = texture2D(samp_tex_color, worldTextureUV);
-        vec4 sampled_texture_blend = texture2D(samp_texture_blend, worldTextureUV);
         
         vec4 sampled = mix(sampled_back, sampled_front, sampled_texture_blend.r);
         vec4 color = vec4(sampled_color.rgb, 1) * sampled;
@@ -181,11 +182,11 @@ void main() {
     } else if (u_OptViewData == DATA_BARYCENTRIC) {
         gl_FragColor = vec4(v_Barycentric, 1);
     } else if (u_OptViewData == DATA_UVS_FRONT) {
-        gl_FragColor = vec4(texture2D(samp_tex, worldTextureUV).rg, 0, 1);
+        gl_FragColor = vec4(textureSamplerUV.rg, 0, 1);
     } else if (u_OptViewData == DATA_UVS_BACK) {
-        gl_FragColor = vec4(texture2D(samp_tex, worldTextureUV).ba, 0, 1);
+        gl_FragColor = vec4(textureSamplerUV.ba, 0, 1);
     } else if (u_OptViewData == DATA_UVS_TRANSITION) {
-        gl_FragColor = vec4(texture2D(samp_texture_blend, worldTextureUV).rrr, 1);
+        gl_FragColor = vec4(sampled_texture_blend.rrr, 1);
     } else {
         gl_FragColor = vec4(1);
     }
