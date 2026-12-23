@@ -334,7 +334,6 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     self.cursor_position = undefined;
     
     self.water = vertex_load("data/basic/water.vbuff", Stuff.graphics.format);
-    self.depth_surface = surface_create(Settings.terrain.light_shadows_quality, Settings.terrain.light_shadows_quality);
     
     self.GetTerrainBufferIndex = function(x, y) {
         return x * ceil(self.height / TERRAIN_INTERNAL_CHUNK_SIZE) + y;
@@ -517,42 +516,10 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         shader_reset();
     };
     
-    self.DrawDepth = function() {
-        if (!Settings.terrain.light_shadows) return;
-        
-        var quality = Settings.terrain.light_shadows_quality;
-        self.depth_surface = surface_validate(self.depth_surface, quality, quality);
-        
-        surface_set_target(self.depth_surface);
-        draw_clear_alpha(c_black, 1);
-        self.camera_light.SetProjectionOrtho();
-        
-        shader_set(shd_scene_depth);
-        gpu_set_ztestenable(true);
-        gpu_set_zwriteenable(true);
-        gpu_set_cullmode(cull_noculling);
-        gpu_set_blendenable(false);
-        matrix_set(matrix_world, matrix_build_identity());
-        
-        show_debug_message("Re-impelement terrain drawing in the depth map - have a shadow quality setting that draws the different lods")
-        //for (var i = 0, n = array_length(self.terrain_buffers); i < n; i++) {
-        //    vertex_submit(self.terrain_lods[i], pr_trianglelist, -1);
-        //}
-        
-        gpu_set_cullmode(cull_counterclockwise);
-        gpu_set_blendenable(true);
-        gpu_set_ztestenable(false);
-        gpu_set_zwriteenable(false);
-        shader_reset();
-        surface_reset_target();
-    };
-    
     self.DrawTerrain = function() {
         gpu_set_zwriteenable(true);
         gpu_set_ztestenable(true);
         self.terrain.RenderShadowmaps(self.camera.view_mat);
-        
-        self.DrawDepth();
         
         draw_set_color(c_white);
         gpu_set_cullmode(Settings.view.backface ? cull_noculling : cull_counterclockwise);
@@ -580,11 +547,6 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         );
         shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_LightDirection"), primary.x, primary.y, primary.z, Settings.terrain.light_primary_strength);
         shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_LightDirectionSecondary"), secondary.x, secondary.y, secondary.z, Settings.terrain.light_secondary_strength);
-        shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_LightShadows"), Settings.terrain.light_shadows);
-        
-        shader_set_uniform_f_array(shader_get_uniform(shd_terrain, "u_LightVP"), self.camera_light.GetVPMatrix() ?? matrix_build_identity());
-        gpu_set_tex_filter_ext(shader_get_sampler_index(shd_terrain, "s_DepthTexture"), true);
-        texture_set_stage(shader_get_sampler_index(shd_terrain, "s_DepthTexture"), surface_get_texture(self.depth_surface));
         
         texture_set_stage(shader_get_sampler_index(shd_terrain, "s_ShadingGradient"), sprite_get_texture(self.gradient_images[Settings.terrain.gradient_image], 0));
         // fog uniforms
@@ -612,7 +574,6 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         texture_set_stage(shader_get_sampler_index(shd_terrain, "u_CursorTexture"), self.GetCurrentBrushTexture());
         // color stuff: moved
         // texture stuff
-        shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_TextureTileSize"), sprite_get_width(self.texture_image) / (Settings.terrain.tile_brush_size - 1), sprite_get_height(self.texture_image) / (Settings.terrain.tile_brush_size - 1));
         // because gamemaker doesnt like sharing uniforms between vertex and fragment shader apparently
         shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_TerrainScale"), Settings.terrain.global_scale);
         shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_TerrainSizeV"), self.width, self.height);

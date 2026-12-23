@@ -127,12 +127,7 @@ function EditorModeVoxelish() : EditorModeBase() constructor {
         editor_gui_post();
     };
     
-    self.DrawDepth = function() {
-    };
-    
     self.DrawTerrain = function() {
-        self.DrawDepth();
-        
         draw_set_color(c_white);
         gpu_set_zwriteenable(true);
         gpu_set_ztestenable(true);

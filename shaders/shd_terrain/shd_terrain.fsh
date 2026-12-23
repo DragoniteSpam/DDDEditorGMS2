@@ -31,7 +31,6 @@ void WaterFog(inout vec4 baseColor) {
 
 uniform sampler2D u_TexLookup;
 uniform sampler2D samp_tex_color;
-uniform vec2 u_TexTileSize;
 uniform sampler2D samp_texture_blend;
 
 uniform vec2 u_TerrainSizeF;
@@ -43,17 +42,6 @@ uniform vec2 u_TerrainSizeF;
 #define DATA_BARYCENTRIC            4.0
 
 uniform float u_OptViewData;
-
-uniform sampler2D s_DepthTexture;
-uniform float u_LightShadows;
-
-varying float v_LightDistance;
-varying vec2 v_ShadowTexcoord;
-
-const vec3 UNDO = vec3(1.0, 256.0, 65536.0) / 16777215.0 * 255.0;
-float fromDepthColor(vec4 color) {
-    return dot(color.rgb, UNDO) + color.a;
-}
 
 #region Cursor
 const vec3 CURSOR_COLOR = vec3(0.6, 0, 0);
@@ -144,14 +132,6 @@ void main() {
     float NdotLSecondary = clamp(dot(normal, u_LightDirectionSecondary.xyz) * u_LightDirectionSecondary.w, 0.0, 1.0);
     
     vec3 lightColor = u_LightAmbientColor + (max(0.0, NdotL) + max(0.0, NdotLSecondary));
-    
-    /*if (u_LightShadows == 1.0) {
-        float depthValue = fromDepthColor(texture2D(s_DepthTexture, v_ShadowTexcoord));
-        float depth_bias = 0.005 * tan(acos(NdotL));
-        if (v_LightDistance > depthValue + depth_bias) {
-            gl_FragColor.rgb *= u_LightAmbientColor;
-        }
-    }*/
     
     if (u_use_shadows > 0.0) {
         float shadowmap_values[SHADOW_CASCADES];
