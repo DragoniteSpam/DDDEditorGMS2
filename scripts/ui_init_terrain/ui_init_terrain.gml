@@ -492,8 +492,12 @@ function ui_init_terrain(mode) {
                     .SetIntegersOnly(true)
                     .SetID("BRUSH RADIUS")
                     .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.paint_strength_min, Settings.terrain.paint_strength_max, true, Settings.terrain.paint_strength, function() {
-                    Settings.terrain.paint_strength = self.value;
+                new EmuText(col1x, EMU_AUTO, col_width, 32, "Front/back transition strength:")
+                    .SetTextUpdate(function() {
+                        return $"Front/back transition strength: {Settings.terrain.tile_brush_strength}";
+                    }),
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.tile_brush_strength_min, Settings.terrain.tile_brush_strength_max, true, Settings.terrain.paint_strength, function() {
+                    Settings.terrain.tile_brush_strength = self.value;
                 }))
                     .SetID("PAINT STRENGTH")
                     .SetTooltip("A lower strength value will cause the color to blend with the existing color, and a greater one will cause it to replace the existing color."),
