@@ -40,6 +40,9 @@ uniform vec2 u_TerrainSizeF;
 #define DATA_NORMAL                 2.0
 #define DATA_HEIGHT                 3.0
 #define DATA_BARYCENTRIC            4.0
+#define DATA_UVS_FRONT              5.0
+#define DATA_UVS_BACK               6.0
+#define DATA_UVS_TRANSITION         7.0
 
 uniform float u_OptViewData;
 
@@ -176,6 +179,15 @@ void main() {
         gl_FragColor = vec4(fd, fd, fd, 1);
     } else if (u_OptViewData == DATA_BARYCENTRIC) {
         gl_FragColor = vec4(v_Barycentric, 1);
+    } else if (u_OptViewData == DATA_UVS_FRONT) {
+        vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
+        gl_FragColor = vec4(texture2D(u_TexLookup, worldTextureUV).rg, 0, 1);
+    } else if (u_OptViewData == DATA_UVS_BACK) {
+        vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
+        gl_FragColor = vec4(texture2D(u_TexLookup, worldTextureUV).ba, 0, 1);
+    } else if (u_OptViewData == DATA_UVS_TRANSITION) {
+        vec2 worldTextureUV = v_WorldPosition.xy / u_TerrainSizeF;
+        gl_FragColor = vec4(texture2D(samp_texture_blend, worldTextureUV).rrr, 1);
     } else {
         gl_FragColor = vec4(1);
     }
