@@ -90,9 +90,9 @@ function Phoenix(width, height, settings = { }) constructor {
         surface_reset_target();
     };
     
-    static Paint = function(x, y, radius, color, strength) {
+    static Paint = function(x, y, radius, color, strength, painter_script = undefined) {
         if (!surface_exists(self.surface)) self.LoadState();
-        if (!sprite_exists(self.brush_sprite)) return;
+        if (!sprite_exists(self.brush_sprite) and !is_callable(painter_script)) return;
         surface_set_target(self.surface);
         if (self.shader != -1) shader_set(self.shader);
         
@@ -107,15 +107,19 @@ function Phoenix(width, height, settings = { }) constructor {
             self.draw_begin();
         }
         
-        var sw = sprite_get_width(self.brush_sprite);
-        var sh = sprite_get_height(self.brush_sprite);
-        var sx = radius / sw;
-        var sy = radius / sh;
-        draw_sprite_ext(
-            self.brush_sprite, clamp(self.brush_index, 0, sprite_get_number(self.brush_sprite) - 1),
-            x - sw / 2 * sx, y - sh / 2 * sy, sx, sy, 0,
-            color, strength
-        );
+        if (is_callable(painter_script)) {
+            method(self, painter_script)();
+        } else {
+            var sw = sprite_get_width(self.brush_sprite);
+            var sh = sprite_get_height(self.brush_sprite);
+            var sx = radius / sw;
+            var sy = radius / sh;
+            draw_sprite_ext(
+                self.brush_sprite, clamp(self.brush_index, 0, sprite_get_number(self.brush_sprite) - 1),
+                x - sw / 2 * sx, y - sh / 2 * sy, sx, sy, 0,
+                color, strength
+            );
+        }
         
         gpu_pop_state();
         shader_reset();
