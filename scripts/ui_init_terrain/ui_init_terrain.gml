@@ -534,16 +534,11 @@ function ui_init_terrain(mode) {
                             gpu_set_colorwriteenable(true, false, false, false);
                             
                             var v = self.lazybones_color_value;
+                            var c = make_color_rgb(v * 255, 0, 0);
 
-                            static u_texture_data = shader_get_uniform(shd_terrain_paint_texture, "u_texture_data");
-                            shader_set(shd_terrain_paint_texture);
-                            
-                            shader_set_uniform_f(u_texture_data, v, 0, 0, 1);
                             gpu_set_colorwriteenable(true, false, false, false);
-                            draw_rectangle(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), false);
+                            draw_rectangle_color(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), c, c, c, c, false);
                             gpu_set_colorwriteenable(true, true, true, true);
-                            
-                            shader_reset();
                         });
                         self.root.Dispose();
                     });
