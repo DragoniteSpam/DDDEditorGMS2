@@ -528,13 +528,22 @@ function ui_init_terrain(mode) {
                         // this is not the nicest code, but we have to only
                         // clear two color channels and not all four, so
                         // we have to be crafty
-                        var v = self.root.root.GetSibling("CLEAR TEXTURE VALUE").value / 10 * 255;
-                        Stuff.terrain.terrain.texture_blend.lazybones_color_value = make_color_rgb(v, v, v);
+                        var v = self.root.root.GetSibling("CLEAR TEXTURE VALUE").value / 10;
+                        Stuff.terrain.terrain.texture_blend.lazybones_color_value = v;
                         Stuff.terrain.terrain.texture_blend.Paint(0, 0, 0, c_black, 0, function() {
                             gpu_set_colorwriteenable(true, false, false, false);
-                            var c = self.lazybones_color_value;
-                            draw_rectangle_color(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), c, c, c, c, false);
+                            
+                            var v = self.lazybones_color_value;
+
+                            static u_texture_data = shader_get_uniform(shd_terrain_paint_texture, "u_texture_data");
+                            shader_set(shd_terrain_paint_texture);
+                            
+                            shader_set_uniform_f(u_texture_data, v, 0, 0, 1);
+                            gpu_set_colorwriteenable(true, false, false, false);
+                            draw_rectangle(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), false);
                             gpu_set_colorwriteenable(true, true, true, true);
+                            
+                            shader_reset();
                         });
                         self.root.Dispose();
                     });
