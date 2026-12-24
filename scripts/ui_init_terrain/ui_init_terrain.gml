@@ -416,54 +416,58 @@ function ui_init_terrain(mode) {
                     });
                 }),
                 (new EmuRenderSurface(col1x, EMU_AUTO, col_width * 2, col_width * 1.5, function(mx, my) {
-                    self.drawCheckerbox(0, 0, self.width, self.height);
-                    draw_sprite(Stuff.terrain.texture_image, 0, self.offset_x, self.offset_y);
+                    self.minicam.Apply();
+                    
+                    draw_sprite_tiled(spr_emu_checker, 0, 0, 0);
+                    
+                    var image = Stuff.terrain.texture_image;
+                    draw_cutout(0, 0, sprite_get_width(image), sprite_get_height(image), c_black, 0.5);
+                    draw_sprite(image, 0, 0, 0);
                     
                     var bs = Settings.terrain.tile_brush_size;
                     draw_set_alpha(min(bs / 8, 1));
-                    for (var i = self.offset_x % bs; i < self.width; i += bs) {
+                    for (var i = 0; i < self.width; i += bs) {
                         draw_line_colour(i, 0, i, self.height, c_dkgray, c_dkgray);
                     }
-                    for (var i = self.offset_y % bs; i < self.height; i += bs) {
+                    for (var i = 0; i < self.height; i += bs) {
                         draw_line_colour(0, i, self.width, i, c_dkgray, c_dkgray);
                     }
                     draw_set_alpha(1);
                     
-                    var tx = Settings.terrain.tile_brush_x + self.offset_x;
-                    var ty = Settings.terrain.tile_brush_y + self.offset_y;
+                    var tx = Settings.terrain.tile_brush_x;
+                    var ty = Settings.terrain.tile_brush_y;
                     draw_sprite_stretched(spr_terrain_texture_selection, 0, tx, ty, Settings.terrain.tile_brush_size, Settings.terrain.tile_brush_size);
                     draw_rectangle_colour(1, 1, self.width - 2, self.height - 2, c_black, c_black, c_black, c_black, true);
                     
                     if (mouse_check_button(mb_middle)) {
-                        draw_sprite(spr_scroll, 0, mx, my);
+                        draw_sprite(spr_scroll, 0, mx - self.minicam.GetXOffset(), my - self.minicam.GetYOffset());
                     }
+                    
+                    self.minicam.ApplyDefault();
+                    editor_gui_button(spr_camera_icons, 2, 16, self.height - 48, 0, 0, null, function() {
+                        self.minicam.Reset();
+                    }, "Reset camera",  mx, my);
                 }, function(mx, my) {
                     if (!ds_list_empty(EmuOverlay._contents)) return;
                     if (!(is_clamped(mx, -16, self.width + 16) && is_clamped(my, -16, self.height + 16))) return;
                     
+                    self.minicam.Update(mx, my, 0, 0, self.width - 1, self.height - 1);
+                    
+                    mx -= self.minicam.GetXOffset();
+                    my -= self.minicam.GetYOffset();
+                    
                     var bs = Settings.terrain.tile_brush_size;
-                    var tx = bs * ((mx - self.offset_x) div bs);
-                    var ty = bs * ((my - self.offset_y) div bs);
+                    var tx = bs * (mx div bs);
+                    var ty = bs * (my div bs);
                     tx = clamp(tx, 0, sprite_get_width(Stuff.terrain.texture_image) - bs);
                     ty = clamp(ty, 0, sprite_get_height(Stuff.terrain.texture_image) - bs);
                     if (mouse_check_button(mb_left)) {
                         Settings.terrain.tile_brush_x = tx;
                         Settings.terrain.tile_brush_y = ty;
-                    }
-                    if (mouse_check_button_pressed(mb_middle)) {
-                        self.mx = mx;
-                        self.my = my;
-                    } else if (mouse_check_button(mb_middle)) {
-                        self.offset_x = clamp(self.offset_x + (mx - self.mx), min(0, self.width - sprite_get_width(Stuff.terrain.texture_image)), 0);
-                        self.offset_y = clamp(self.offset_y + (my - self.my), min(0, self.height - sprite_get_height(Stuff.terrain.texture_image)), 0);
-                        self.mx = mx;
-                        self.my = my;
-                    }
+                    }    
                 }, function() {
-                    self.mx = -1;
-                    self.my = -1;
-                    self.offset_x = 0;
-                    self.offset_y = 0;
+                    // create
+                    self.minicam = new DragoMinicam(self.width / 2, self.height / 2, self.width, self.height);
                 }, null))
                     .SetID("TEXTURE_PICKER"),
                 new EmuText(col1x, EMU_AUTO, col_width, 32, "[c_aqua]Clear"),
