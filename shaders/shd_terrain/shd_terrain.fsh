@@ -49,17 +49,18 @@ uniform float u_OptViewData;
 #region Cursor
 const vec3 CURSOR_COLOR = vec3(0.6, 0, 0);
 
-uniform vec4 u_Mouse;           // x, y, radius, strength
-uniform sampler2D u_CursorTexture;
+uniform vec4 u_cursor_position;           // x, y, radius, strength
+uniform sampler2D samp_cursor_texture;
 
 void DrawCursor(inout vec3 base, vec2 position) {
-    vec2 cursorStart = u_Mouse.xy - u_Mouse.z;
-    vec2 cursorEnd = u_Mouse.xy + u_Mouse.z;
-    vec2 cursorUVSource = (position - cursorStart) / (cursorEnd - cursorStart);
-    vec2 cursorUV = clamp((position - cursorStart) / (cursorEnd - cursorStart), vec2(0), vec2(1));
-    vec4 cursorSample = texture2D(u_CursorTexture, cursorUV);
-    float cursorDiff = 1.0 - min(ceil(distance(cursorUV, cursorUVSource)), 1.0);
-    base = mix(base, CURSOR_COLOR, cursorSample.r * cursorSample.a * u_Mouse.w * cursorDiff);
+    vec2 cursorStart = u_cursor_position.xy - u_cursor_position.z;
+    vec2 cursorEnd = u_cursor_position.xy + u_cursor_position.z;
+    vec2 cursorUV = (position - cursorStart) / (cursorEnd - cursorStart);
+    vec4 cursorSample = texture2D(samp_cursor_texture, cursorUV);
+    
+    if (cursorUV.x >= 0.0 && cursorUV.y >= 0.0 && cursorUV.x <= 1.0 && cursorUV.y <= 1.0) {
+        base = mix(base, CURSOR_COLOR, u_cursor_position.w * cursorSample.a);
+    }
 }
 #endregion
 

@@ -570,8 +570,8 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         // editor cursor stuff
         var xx = self.cursor_position ? self.cursor_position.x : 0;
         var yy = self.cursor_position ? self.cursor_position.y : 0;
-        shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_Mouse"), xx, yy, self.GetCurrentBrushRadius(), self.cursor_position ? Settings.terrain.cursor_alpha : 0);
-        texture_set_stage(shader_get_sampler_index(shd_terrain, "u_CursorTexture"), self.GetCurrentBrushTexture());
+        shader_set_uniform_f(shader_get_uniform(shd_terrain, "u_cursor_position"), xx, yy, self.GetCurrentBrushRadius(), self.cursor_position ? Settings.terrain.cursor_alpha : 0);
+        texture_set_stage(shader_get_sampler_index(shd_terrain, "samp_cursor_texture"), self.GetCurrentBrushTexture());
         // color stuff: moved
         // texture stuff
         // because gamemaker doesnt like sharing uniforms between vertex and fragment shader apparently
