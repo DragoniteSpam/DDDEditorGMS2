@@ -13,6 +13,14 @@ function DragoMinicam(x, y, w, h) constructor {
     
     self.locked = false;
     
+    static GetXOffset = function() {
+        return self.default_x - self.x;
+    };
+    
+    static GetYOffset = function() {
+        return self.default_y - self.y;
+    };
+    
     static Reset = function() {
         self.x = self.default_x;
         self.y = self.default_y;
