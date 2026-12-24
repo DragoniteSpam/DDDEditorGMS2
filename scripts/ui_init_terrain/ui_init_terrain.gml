@@ -415,7 +415,7 @@ function ui_init_terrain(mode) {
                         self.root.Dispose();
                     });
                 }),
-                (new EmuRenderSurface(col1x, EMU_AUTO, col_width * 2, col_width * 2 - 48, function(mx, my) {
+                (new EmuRenderSurface(col1x, EMU_AUTO, col_width * 2, col_width * 1.5, function(mx, my) {
                     self.drawCheckerbox(0, 0, self.width, self.height);
                     draw_sprite(Stuff.terrain.texture_image, 0, self.offset_x, self.offset_y);
                     
@@ -466,16 +466,84 @@ function ui_init_terrain(mode) {
                     self.offset_y = 0;
                 }, null))
                     .SetID("TEXTURE_PICKER"),
-                (new EmuButton(col1x, EMU_AUTO, col_width, 32, "Clear Texture to Selection", function() {
-                    var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain to this texture tile?", function() {
-                        var color_code = Stuff.terrain.GetTextureColorCode();
-                        Stuff.terrain.terrain.texture.Clear(color_code & 0x00ffffff, (color_code >> 24) / 0xff);
+                new EmuText(col1x, EMU_AUTO, col_width, 32, "[c_aqua]Clear"),
+                (new EmuButton(col1x, EMU_AUTO, col_width / 2, 32, "Front", function() {
+                    var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain (front side) to this texture tile?", function() {
+                        // this is not the nicest code, but we have to only
+                        // clear two color channels and not all four, so
+                        // we have to be crafty
+                        Stuff.terrain.terrain.texture.Paint(0, 0, 0, c_black, 0, function() {
+                            var sprite = Stuff.terrain.texture_image;
+                            var u = Settings.terrain.tile_brush_x / sprite_get_width(sprite);
+                            var v = Settings.terrain.tile_brush_y / sprite_get_height(sprite);
+                            
+                            static u_texture_data = shader_get_uniform(shd_terrain_paint_texture, "u_texture_data");
+                            shader_set(shd_terrain_paint_texture);
+                            
+                            shader_set_uniform_f(u_texture_data, u, v, 0, 0);
+                            gpu_set_colorwriteenable(true, true, false, false);
+                            draw_rectangle(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), false);
+                            gpu_set_colorwriteenable(true, true, true, true);
+                            
+                            shader_reset();
+                        });
                         self.root.Dispose();
                     });
                     dialog.x = 920;
                     dialog.y = 120;
                 }))
-                    .SetID("CLEAR_TEXTURE_BUTTON"),
+                    .SetID("CLEAR_TEXTURE_BUTTON FRONT"),
+                (new EmuButton(col1x + col_width / 2, EMU_INLINE, col_width / 2, 32, "Back", function() {
+                    var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain (back side) to this texture tile?", function() {
+                        // this is not the nicest code, but we have to only
+                        // clear two color channels and not all four, so
+                        // we have to be crafty
+                        Stuff.terrain.terrain.texture.Paint(0, 0, 0, c_black, 0, function() {
+                            var sprite = Stuff.terrain.texture_image;
+                            var u = Settings.terrain.tile_brush_x / sprite_get_width(sprite);
+                            var v = Settings.terrain.tile_brush_y / sprite_get_height(sprite);
+                            
+                            static u_texture_data = shader_get_uniform(shd_terrain_paint_texture, "u_texture_data");
+                            shader_set(shd_terrain_paint_texture);
+                            
+                            shader_set_uniform_f(u_texture_data, 0, 0, u, v);
+                            gpu_set_colorwriteenable(false, false, true, true);
+                            draw_rectangle(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), false);
+                            gpu_set_colorwriteenable(true, true, true, true);
+                            
+                            shader_reset();
+                        });
+                        self.root.Dispose();
+                    });
+                    dialog.x = 920;
+                    dialog.y = 120;
+                }))
+                    .SetID("CLEAR_TEXTURE_BUTTON BACK"),
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width / 2, 32, 12, 0, 10, true, 1, null))
+                    .SetIntegersOnly(true)
+                    .SetID("CLEAR TEXTURE VALUE")
+                    .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
+                (new EmuButton(col1x + col_width / 2, EMU_INLINE, col_width / 2, 32, "Transition", function() {
+                    var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain the given transition value?", function() {
+                        // this is not the nicest code, but we have to only
+                        // clear two color channels and not all four, so
+                        // we have to be crafty
+                        var v = self.root.root.GetSibling("CLEAR TEXTURE VALUE").value / 10 * 255;
+                        Stuff.terrain.terrain.texture_blend.lazybones_color_value = make_color_rgb(v, v, v);
+                        Stuff.terrain.terrain.texture_blend.Paint(0, 0, 0, c_black, 0, function() {
+                            gpu_set_colorwriteenable(true, false, false, false);
+                            var c = self.lazybones_color_value;
+                            draw_rectangle_color(0, 0, surface_get_width(self.surface), surface_get_height(self.surface), c, c, c, c, false);
+                            gpu_set_colorwriteenable(true, true, true, true);
+                        });
+                        self.root.Dispose();
+                    });
+                    dialog.root = self;
+                    dialog.x = 920;
+                    dialog.y = 120;
+                }))
+                    .SetID("CLEAR_TEXTURE_BUTTON TRANSITION"),
+                new EmuText(col1x, EMU_AUTO, col_width, 32, "[c_aqua]Painting"),
                 (new EmuInput(col1x, EMU_AUTO, col_width, 32, "Tile size:", Settings.terrain.tile_brush_size, string(Settings.terrain.tile_brush_size_min) + "..." + string(Settings.terrain.tile_brush_size_max), 3, E_InputTypes.INT, function() {
                     Settings.terrain.tile_brush_size = real(self.value);
                 }))
@@ -501,7 +569,7 @@ function ui_init_terrain(mode) {
                 }))
                     .SetID("PAINT STRENGTH")
                     .SetTooltip("A lower strength value will cause the color to blend with the existing color, and a greater one will cause it to replace the existing color."),
-                (new EmuList(col2x, col_width * 2 + 32, col_width, 32, "Brush:", 32, 8, function() {
+                (new EmuList(col2x, col_width * 1.5 + 80, col_width, 32, "Brush:", 32, 8, function() {
                     var selection = self.GetSelection();
                     if (selection + 1) {
                         Settings.terrain.tile_brush_index = selection;
