@@ -112,10 +112,9 @@ void DrawUpwardHightlightDither(inout vec3 base, in vec3 norm) {
 #endregion
 
 #region shadow stuff
-#define SHADOW_CASCADES 3
+#define SHADOW_CASCADES 2
 uniform sampler2D samp_shadowmap_0;
 uniform sampler2D samp_shadowmap_1;
-uniform sampler2D samp_shadowmap_2;
 varying vec3 v_ShadowCoords[SHADOW_CASCADES];
 uniform float u_shadow_bias;
 uniform float u_use_shadows;
@@ -141,7 +140,6 @@ void main() {
         float shadowmap_values[SHADOW_CASCADES];
         shadowmap_values[0] = SampleShadowmap(samp_shadowmap_0, v_ShadowCoords[0].xy);
         shadowmap_values[1] = SampleShadowmap(samp_shadowmap_1, v_ShadowCoords[1].xy);
-        shadowmap_values[2] = SampleShadowmap(samp_shadowmap_2, v_ShadowCoords[2].xy);
         
         for (int i = 0; i < SHADOW_CASCADES; i++) {
         	if (v_ShadowCoords[i] == clamp(v_ShadowCoords[i], 0.0, 1.0)) {

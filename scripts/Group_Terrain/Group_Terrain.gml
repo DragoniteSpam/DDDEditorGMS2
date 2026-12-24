@@ -34,9 +34,8 @@ function Terrain(w, h) constructor {
     };
     
     self.shadow_cascades = [
-        new shadow_cascade_data(2048, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 1, 250)),
-        new shadow_cascade_data(1024, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 250, 1000)),
-        new shadow_cascade_data(1024, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 1000, 4000))
+        new shadow_cascade_data(2048, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 1, 40)),
+        new shadow_cascade_data(1024, matrix_build_projection_perspective_fov(60, window_get_width() / window_get_height(), 400, 2500))
     ];
     
     self.Validate();

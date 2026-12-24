@@ -17,7 +17,7 @@ uniform vec2 u_TexTileHalfTexelSize;
 
 varying vec2 v_LocalTextureCoord;
 
-#define SHADOW_CASCADES 3
+#define SHADOW_CASCADES 2
 uniform mat4 u_lightViewMat[SHADOW_CASCADES];
 uniform mat4 u_lightProjMat[SHADOW_CASCADES];
 varying vec3 v_ShadowCoords[SHADOW_CASCADES];
