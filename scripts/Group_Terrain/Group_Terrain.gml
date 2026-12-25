@@ -20,49 +20,119 @@ function Terrain(w, h) constructor {
     self.height.PaintAverage = method(self.height, function(x, y, radius, color, strength) {
         if (!surface_exists(self.surface)) self.LoadState();
         if (!sprite_exists(self.brush_sprite) and !is_callable(painter_script)) return;
+            
+        // we do all this because you cant sample from a texture thats
+        // currently bound as the render target
         
-        static avg_surface = -1;
+        static avg_surface_h = -1;
+        static avg_surface_v = -1;
+        /*
+        static samples_h = [
+            -2,  0, 7 / 273,
+            -1,  0, 26 / 273,
+             0,  0, 41 / 273,
+             1,  0, 26 / 273,
+             2,  0, 7 / 273
+        ];
         
-        avg_surface = surface_validate(avg_surface, surface_get_width(self.surface), surface_get_height(self.surface), true, self.format);
+        static samples_v = [
+             0, -2, 7 / 273,
+             0, -1, 26 / 273,
+             0,  0, 41 / 273,
+             0,  1, 26 / 273,
+             0,  2, 7 / 273
+        ];
+        */
         
-        surface_set_target(avg_surface);
+        // maybe someday I'll generate a proper gaussian distribution...
+        var r = 10;
+        var d = r * 2 + 1;
+        var size = d * 3;
+        var samples_h = array_create(size);
+        var samples_v = array_create(size);
+        for (var i = 0; i < size; i += 3) {
+            var index = i div 3;
+            samples_h[i + 0] = index - r;
+            samples_h[i + 1] = 0;
+            samples_h[i + 2] = 1 / d;
+            samples_v[i + 0] = 0;
+            samples_v[i + 1] = index - r;
+            samples_v[i + 2] = 1 / d;
+        }
         
-            draw_clear(c_black);
-            gpu_push_state();
+        var sw = sprite_get_width(self.brush_sprite);
+        var sh = sprite_get_height(self.brush_sprite);
+        var sx = radius / sw;
+        var sy = radius / sh;
+        
+        static samp_source = shader_get_sampler_index(shd_terrain_average, "samp_source");
+        static u_rcp_world_texel_size = shader_get_uniform(shd_terrain_average, "u_rcp_world_texel_size");
+        static u_samples = shader_get_uniform(shd_terrain_average, "u_samples");
+        static u_sample_count = shader_get_uniform(shd_terrain_average, "u_sample_count");
+        static u_rate = shader_get_uniform(shd_terrain_average, "u_rate");
+        
+        static rate_damping = 1;
+        var rate = power(Settings.terrain.rate * rate_damping * Stuff.dt / 400, 1 / 6);
+        
+        avg_surface_h = surface_validate(avg_surface_h, surface_get_width(self.surface), surface_get_height(self.surface), true, self.format);
+        avg_surface_v = surface_validate(avg_surface_v, surface_get_width(self.surface), surface_get_height(self.surface), true, self.format);
+        
+        shader_set(shd_terrain_average);
+        shader_set_uniform_f(u_rcp_world_texel_size, 1 / surface_get_width(self.surface), 1 / surface_get_height(self.surface));
+        shader_set_uniform_f(u_rate, rate);
+        shader_set_uniform_i(u_sample_count, d);
+        
+        gpu_push_state();
+        
+        surface_set_target(avg_surface_h);
             
             shader_reset();
             gpu_set_blendenable(false);
+            draw_clear(c_black);
             draw_surface(self.surface, 0, 0);
             
             shader_set(shd_terrain_average);
             gpu_set_blendmode(bm_normal);
             gpu_set_blendenable(true);
             
-            // we do all this because you cant sample from a texture thats
-            // currently bound as the render target
-            static samp_source = shader_get_sampler_index(shd_terrain_average, "samp_source");
             texture_set_stage(samp_source, surface_get_texture(self.surface));
+            shader_set_uniform_f_array(u_samples, samples_h);
             
-            static u_world_texel_size = shader_get_uniform(shd_terrain_average, "u_world_texel_size");
-            shader_set_uniform_f(u_world_texel_size, 1 / surface_get_width(self.surface), 1 / surface_get_height(self.surface));
-            
-            var sw = sprite_get_width(self.brush_sprite);
-            var sh = sprite_get_height(self.brush_sprite);
-            var sx = radius / sw;
-            var sy = radius / sh;
             draw_sprite_ext(
                 self.brush_sprite, clamp(self.brush_index, 0, sprite_get_number(self.brush_sprite) - 1),
                 x - sw / 2 * sx, y - sh / 2 * sy, sx, sy, 0,
                 color, strength
             );
-            
-            gpu_pop_state();
-            shader_reset();
         
         surface_reset_target();
         
+        surface_set_target(avg_surface_v);
+        
+            shader_reset();
+            gpu_set_blendenable(false);
+            draw_clear(c_black);
+            draw_surface(avg_surface_h, 0, 0);
+            
+            shader_set(shd_terrain_average);
+            gpu_set_blendmode(bm_normal);
+            gpu_set_blendenable(true);
+            
+            texture_set_stage(samp_source, surface_get_texture(avg_surface_h));
+            shader_set_uniform_f_array(u_samples, samples_v);
+        
+            draw_sprite_ext(
+                self.brush_sprite, clamp(self.brush_index, 0, sprite_get_number(self.brush_sprite) - 1),
+                x - sw / 2 * sx, y - sh / 2 * sy, sx, sy, 0,
+                color, strength
+            );
+        
+        surface_reset_target();
+        
+        gpu_pop_state();
+        shader_reset();
+        
         surface_set_target(self.surface);
-            draw_surface(avg_surface, 0, 0);
+            draw_surface(avg_surface_v, 0, 0);
         surface_reset_target();
     });
     self.color = (new Phoenix(self.w * Settings.terrain.color_scale, self.h * Settings.terrain.color_scale, {
