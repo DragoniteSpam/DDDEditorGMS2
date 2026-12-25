@@ -40,7 +40,8 @@ function EditorModeTerrain() : EditorModeBase() constructor {
             }
             case TerrainSubmodes.AVERAGE: {
                 var damping = 0.25;
-                //terrainops_deform_average();
+                self.terrain.height.SetBrush(self.brush_sprites[Settings.terrain.brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE);
+                self.terrain.height.PaintAverage(position.x, position.y, Settings.terrain.radius, c_white, Settings.terrain.rate * damping * Stuff.dt);
             } break;
             case TerrainSubmodes.ZERO: {
                 var damping = 1 / 32;

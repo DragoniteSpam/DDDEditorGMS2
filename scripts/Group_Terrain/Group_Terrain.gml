@@ -15,6 +15,56 @@ function Terrain(w, h) constructor {
         format: surface_r32float,
         blendmode: bm_add
     });
+    // we're going to implement a custom painter function here, because trying
+    // to fit it in the other one will be a lot
+    self.height.PaintAverage = method(self.height, function(x, y, radius, color, strength) {
+        if (!surface_exists(self.surface)) self.LoadState();
+        if (!sprite_exists(self.brush_sprite) and !is_callable(painter_script)) return;
+        
+        static avg_surface = -1;
+        
+        avg_surface = surface_validate(avg_surface, surface_get_width(self.surface), surface_get_height(self.surface), true, self.format);
+        
+        surface_set_target(avg_surface);
+        
+            draw_clear(c_black);
+            gpu_push_state();
+            
+            shader_reset();
+            gpu_set_blendenable(false);
+            draw_surface(self.surface, 0, 0);
+            
+            shader_set(shd_terrain_average);
+            gpu_set_blendmode(bm_normal);
+            gpu_set_blendenable(true);
+            
+            // we do all this because you cant sample from a texture thats
+            // currently bound as the render target
+            static samp_source = shader_get_sampler_index(shd_terrain_average, "samp_source");
+            texture_set_stage(samp_source, surface_get_texture(self.surface));
+            
+            static u_world_texel_size = shader_get_uniform(shd_terrain_average, "u_world_texel_size");
+            shader_set_uniform_f(u_world_texel_size, 1 / surface_get_width(self.surface), 1 / surface_get_height(self.surface));
+            
+            var sw = sprite_get_width(self.brush_sprite);
+            var sh = sprite_get_height(self.brush_sprite);
+            var sx = radius / sw;
+            var sy = radius / sh;
+            draw_sprite_ext(
+                self.brush_sprite, clamp(self.brush_index, 0, sprite_get_number(self.brush_sprite) - 1),
+                x - sw / 2 * sx, y - sh / 2 * sy, sx, sy, 0,
+                color, strength
+            );
+            
+            gpu_pop_state();
+            shader_reset();
+        
+        surface_reset_target();
+        
+        surface_set_target(self.surface);
+            draw_surface(avg_surface, 0, 0);
+        surface_reset_target();
+    });
     self.color = (new Phoenix(self.w * Settings.terrain.color_scale, self.h * Settings.terrain.color_scale, {
         // no default settings, yet
     }));
