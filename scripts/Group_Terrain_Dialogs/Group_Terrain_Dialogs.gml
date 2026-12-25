@@ -286,8 +286,7 @@ function dialog_create_terrain_new() {
         terrain.terrain = new Terrain(width, height);
         
         if (self.GetSibling("USE_NOISE").value) {
-            show_message("Re-implement: Create terrain with noise")
-            //terrain.Mutate(0, self.GetSibling("OCTAVES").value, terrain.GetGenerationAmplitude(self.GetSibling("SCALE").value), 0);
+            terrain.Mutate(0, self.GetSibling("OCTAVES").value, terrain.GetGenerationAmplitude(self.GetSibling("SCALE").value), 0);
         }
         
         self.root.Dispose();

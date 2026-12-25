@@ -466,7 +466,7 @@ function ui_init_terrain(mode) {
                     if (mouse_check_button(mb_left)) {
                         Settings.terrain.tile_brush_x = tx;
                         Settings.terrain.tile_brush_y = ty;
-                    }    
+                    }
                 }, function() {
                     // create
                     self.minicam = new DragoMinicam(self.width / 2, self.height / 2, self.width, self.height);
