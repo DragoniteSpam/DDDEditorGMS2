@@ -364,7 +364,7 @@ function EditorModeTerrain() : EditorModeBase() constructor {
         switch (Settings.terrain.mode) {
             case TerrainModes.Z: return sprite_get_texture(self.brush_sprites[Settings.terrain.brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE);
             case TerrainModes.TEXTURE: return sprite_get_texture(self.brush_sprites[Settings.terrain.tile_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE);
-            case TerrainModes.COLOR: return sprite_get_texture(self.brush_sprites[Settings.terrain.paint_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_BRUSH);
+            case TerrainModes.COLOR: return sprite_get_texture(self.brush_sprites[Settings.terrain.paint_brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_TEXTURE);
         }
         return spr_terrain_gen_part_circle;
     };
