@@ -392,7 +392,15 @@ function Terrain(w, h) constructor {
     
     #region Actions
     static Flatten = function(height = 0) {
-        self.height.Clear(height);
+        surface_set_target(self.height.surface);
+            shader_set(shd_terrain_paint_exact);
+            static u_value = shader_get_uniform(shd_terrain_paint_exact, "u_value");
+            shader_set_uniform_f(u_value, height);
+            gpu_push_state();
+            draw_rectangle(0, 0, self.w, self.h, false);
+            gpu_pop_state();
+            shader_reset();
+        surface_reset_target();
     };
     #endregion
 }

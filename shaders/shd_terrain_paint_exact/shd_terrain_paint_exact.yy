@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_terrain_paint_exact",
+  "name":"shd_terrain_paint_exact",
+  "parent":{
+    "name":"Terrain",
+    "path":"folders/Terrain.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

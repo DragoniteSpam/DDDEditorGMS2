@@ -694,6 +694,7 @@
     {"id":{"name":"shd_terrain_average","path":"shaders/shd_terrain_average/shd_terrain_average.yy",},},
     {"id":{"name":"shd_terrain_displacement","path":"shaders/shd_terrain_displacement/shd_terrain_displacement.yy",},},
     {"id":{"name":"shd_terrain_normals","path":"shaders/shd_terrain_normals/shd_terrain_normals.yy",},},
+    {"id":{"name":"shd_terrain_paint_exact","path":"shaders/shd_terrain_paint_exact/shd_terrain_paint_exact.yy",},},
     {"id":{"name":"shd_terrain_paint_texture","path":"shaders/shd_terrain_paint_texture/shd_terrain_paint_texture.yy",},},
     {"id":{"name":"shd_terrain_paint","path":"shaders/shd_terrain_paint/shd_terrain_paint.yy",},},
     {"id":{"name":"shd_terrain_shadowmap","path":"shaders/shd_terrain_shadowmap/shd_terrain_shadowmap.yy",},},

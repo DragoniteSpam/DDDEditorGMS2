@@ -286,12 +286,14 @@ function ui_init_terrain(mode) {
             ]),
             (new EmuTab("Deform")).AddContent([
                 new EmuButton(col1x, EMU_AUTO, col_width, 32, "Reset Height", function() {
-                    var dialog = emu_dialog_confirm(undefined, "Would you like to reset the terrain's height?", function() {
-                        Stuff.terrain.terrain.Flatten();
+                    var base_height = real(self.GetSibling("BASE_HEIGHT").value);
+                    var dialog = emu_dialog_confirm(undefined, $"Would you like to reset the terrain's height to {base_height}?", function() {
+                        Stuff.terrain.terrain.Flatten(self.root.base_height);
                         self.root.Dispose();
                     });
                     dialog.x = 920;
                     dialog.y = 120;
+                    dialog.base_height = base_height;
                 }),
                 (new EmuRadioArray(col1x, EMU_AUTO, col_width, 32, "Deformation mode:", Settings.terrain.submode, function() {
                     Settings.terrain.submode = self.value;
