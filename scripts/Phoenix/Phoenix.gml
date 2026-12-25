@@ -95,10 +95,11 @@ function Phoenix(width, height, settings = { }) constructor {
         if (!sprite_exists(self.brush_sprite) and !is_callable(painter_script)) return;
         surface_set_target(self.surface);
         if (self.shader != -1) shader_set(self.shader);
-        
+        // this doesn't seem to be needed anymore after i fixed something else; i'll keep an eye on it
+        /*
         x *= self.width_factor;
         y *= self.height_factor;
-        
+        */
         gpu_push_state();
         gpu_set_blendmode(self.blend_mode);
         gpu_set_blendenable(self.blend_enable);
