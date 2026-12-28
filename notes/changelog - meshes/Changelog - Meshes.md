@@ -1,5 +1,6 @@
 Another changelog.
 
+ - Decreased the size of the UI text slightly, so that more of it can fit without overflowing
  - Added a "Rearrange Sprite" tool in the texture manager
  - Added pan and zoom controls to the other texture displays
  - Added transform gizmos to the preview so you can move/rotate/scale things visually instead of typing in numbers
