@@ -8,7 +8,7 @@ function dialog_create_mesh_collision_settings(mesh) {
     
     var ew = 320;
     var ew_wide = 540;
-    var eh = 32;
+    var eh = 24;
     
     var dialog = new EmuDialog(dw, dh, "Shapes and Metadata");
     dialog.flags = DialogFlags.IS_MESH_COLLISION_SHAPES;

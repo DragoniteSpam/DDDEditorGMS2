@@ -6,7 +6,7 @@ function dialog_create_mesh_merge_textures(list, selection) {
     var c2x = 416;
     
     var ew = 320;
-    var eh = 32;
+    var eh = 24;
     
     var dialog = new EmuDialog(dw, dh, "Merge textures on meshes");
     dialog.active_shade = 0;

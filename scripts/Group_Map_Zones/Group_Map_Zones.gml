@@ -142,7 +142,7 @@ function MapZoneCamera(source, x1, y1, z1, x2, y2, z2) : MapZone(source, x1, y1,
         var zone = Stuff.map.selected_zone;
         
         var element_width = 320;
-        var element_height = 32;
+        var element_height = 24;
         
         var col1 = 32;
         var col2 = 384;
@@ -216,7 +216,7 @@ function MapZoneFlag(source, x1, y1, z1, x2, y2, z2) : MapZone(source, x1, y1, z
         var zone = Stuff.map.selected_zone;
         
         var element_width = 320;
-        var element_height = 32;
+        var element_height = 24;
         
         var col1 = 32;
         var col2 = 384;
@@ -266,7 +266,7 @@ function MapZoneLight(source, x1, y1, z1, x2, y2, z2) : MapZone(source, x1, y1, 
         var zone = Stuff.map.selected_zone;
         
         var element_width = 320;
-        var element_height = 32;
+        var element_height = 24;
         
         var col1 = 32;
         var col2 = 32 + 320 + 32;

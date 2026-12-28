@@ -72,7 +72,7 @@ function EmuColorPicker(x, y, w, h, text, value, callback) : EmuCallback(x, y, w
                     dialog.active_shade = self.active_shade;
                     
                     var ew = 256;
-                    var eh = 32;
+                    var eh = 24;
                     
                     vx1 = 120;
                     vy1 = 0;

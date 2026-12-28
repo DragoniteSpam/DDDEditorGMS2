@@ -8,7 +8,7 @@ function dialog_create_entity_effect_com_lighting() {
     var com_spot = (com_light && com_light.type == LightTypes.SPOT) ? com_light : undefined;
     
     var element_width = 400 - 64;
-    var element_height = 32;
+    var element_height = 24;
     
     var dialog = new EmuDialog(400, 576, "Effect Component: Lighting");
     dialog.first = first;
@@ -167,7 +167,7 @@ function dialog_create_entity_effect_com_markers() {
     var marker = single ? first.com_marker : -1;
     
     var element_width = 400 - 64;
-    var element_height = 32;
+    var element_height = 24;
     
     var dialog = new EmuDialog(400, 576, "Effect Component: Marker");
     dialog.first = first;

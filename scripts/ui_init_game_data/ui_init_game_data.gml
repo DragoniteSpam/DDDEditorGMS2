@@ -7,7 +7,7 @@ function ui_init_game_data(mode) {
     var col4 = hud_width * 3 + 16;
     var col5 = hud_width * 4 + 16;
     var element_width = hud_width - 32;
-    var element_height = 32;
+    var element_height = 24;
     
     var container = new EmuCore(0, 16, hud_width, hud_height);
     

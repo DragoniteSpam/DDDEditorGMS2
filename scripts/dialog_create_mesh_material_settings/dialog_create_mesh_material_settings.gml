@@ -85,7 +85,7 @@ function dialog_create_mesh_material_settings(mesh_list, selection) {
     dg.find_common_value_submesh = find_common_value_submesh;
     
     var ew = 320;
-    var eh = 32;
+    var eh = 24;
     var col1 = 32;
     var col2 = 32 + 320 + 32;
     

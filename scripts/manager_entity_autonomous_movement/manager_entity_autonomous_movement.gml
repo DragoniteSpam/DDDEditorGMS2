@@ -3,7 +3,7 @@ function dialog_create_entity_autonomous_movement() {
     var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32, 640, "Autonomous Movement");
     dialog.entity = entity;
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     
     var col1 = 32;
     var col2 = 32 + 320 + 32;

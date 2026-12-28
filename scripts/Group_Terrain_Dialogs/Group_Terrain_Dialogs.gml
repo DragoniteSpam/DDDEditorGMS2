@@ -1,6 +1,6 @@
 function dialog_create_export_heightmap() {
     var dw = 360;
-    var dh = 200;
+    var dh = 180;
     
     var dialog = new EmuDialog(dw, dh, "Heightmap Settings");
     dialog.x = 920;
@@ -76,26 +76,29 @@ function dialog_terrain_mutate() {
     dialog.active_shade = 0;
     dialog.contents_interactive = true;
     
+    var ew = 256;
+    var eh = 24;
+    
     dialog.AddContent([
-        new EmuText(32, 32, 360, 24, "Smoothness:")
+        new EmuText(32, 32, ew, eh, "Smoothness:")
             .SetTextUpdate(function() {
                 return $"Smoothness: {self.GetSibling("SMOOTHNESS").value}";
             }),
-        (new EmuProgressBar(32, EMU_AUTO, 256, 24, 12, 1, 10, true, 6, emu_null))
+        (new EmuProgressBar(32, EMU_AUTO, ew, eh, 12, 1, 10, true, 6, emu_null))
             .SetID("SMOOTHNESS"),
-        new EmuText(32, EMU_AUTO, 360, 24, "Noise amplitude:")
+        new EmuText(32, EMU_AUTO, ew, eh, "Noise amplitude:")
             .SetTextUpdate(function() {
                 return $"Noise amplitude: {self.GetSibling("NOISE_STRENGTH").value}";
             }),
-        (new EmuProgressBar(32, EMU_AUTO, 256, 24, 12, 0, 1, true, 0.25, emu_null))
+        (new EmuProgressBar(32, EMU_AUTO, ew, eh, 12, 0, 1, true, 0.25, emu_null))
             .SetID("NOISE_STRENGTH"),
-        new EmuText(32, EMU_AUTO, 360, 24, "Texture amplitude:")
+        new EmuText(32, EMU_AUTO, ew, eh, "Texture amplitude:")
             .SetTextUpdate(function() {
                 return $"Texture amplitude: {self.GetSibling("TEXTURE_STRENGTH").value}";
             }),
-        (new EmuProgressBar(32, EMU_AUTO, 256, 24, 12, 0, 1, true, 0.25, emu_null))
+        (new EmuProgressBar(32, EMU_AUTO, ew, eh, 12, 0, 1, true, 0.25, emu_null))
             .SetID("TEXTURE_STRENGTH"),
-        (new EmuList(32, EMU_AUTO, 256, 32, "Generation texture:", 32, 6, function() {
+        (new EmuList(32, EMU_AUTO, ew, eh, "Generation texture:", eh, 10, function() {
             var selection = self.GetSelection();
             if (selection + 1) {
                 self.GetSibling("SPRITE_PREVIEW").sprite = Stuff.terrain.gen_sprites[selection].sprite;
@@ -104,7 +107,7 @@ function dialog_terrain_mutate() {
             .SetEntryTypes(E_ListEntryTypes.STRUCTS)
             .SetList(Stuff.terrain.gen_sprites)
             .SetID("SPRITE_LIST"),
-        (new EmuButtonImage(352, 32, 256, 256, -1, 0, c_white, 1, true, emu_null))
+        (new EmuButtonImage(352, 32, ew, ew, -1, 0, c_white, 1, true, emu_null))
             .SetID("SPRITE_PREVIEW")
             .SetImageAlignment(fa_left, fa_top)
             .SetCheckerboard(true)
@@ -125,12 +128,12 @@ function dialog_terrain_mutate() {
 
 function dialog_create_terrain_new() {
     var dw = 640;
-    var dh = 360;
+    var dh = 300;
     
     var columns = 2;
     var spacing = 32;
     var ew = dw / columns - spacing * 2;
-    var eh = 32;
+    var eh = 24;
     
     var col1_x = spacing;
     var col2_x = spacing + dw / 2;
@@ -301,7 +304,7 @@ function dialog_terrain_export() {
     
     var ew = 256;
     
-    var dialog = new EmuDialog(960, 540, "Export Terrain");
+    var dialog = new EmuDialog(960, 480, "Export Terrain");
     dialog.x = 400;
     dialog.y = 120;
     dialog.active_shade = 0;
@@ -501,7 +504,7 @@ function dialog_create_terrain_brush_manager() {
     var columns = 2;
     var spacing = 32;
     var ew = dw / columns - spacing * 2;
-    var eh = 32;
+    var eh = 24;
     
     var col1x = spacing;
     var col2x = spacing + dw / 2;
@@ -514,7 +517,7 @@ function dialog_create_terrain_brush_manager() {
     
     dialog.AddContent([
         #region column 1
-        (new EmuList(col1x, EMU_BASE, ew, eh, "Brushes:", eh, 10, function() {
+        (new EmuList(col1x, EMU_BASE, ew, eh, "Brushes:", eh, 16, function() {
             if (!self.GetSibling("NAME")) return;
             var selection = self.GetSelection();
             if (selection + 1) {

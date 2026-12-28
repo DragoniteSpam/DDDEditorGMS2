@@ -6,6 +6,7 @@ function ui_init_terrain(mode) {
     var col1x = 32;
     var col2x = 272;
     var col_width = 216;
+    var eh = 24;
     
     var container = new EmuCore(0, 0, hud_width, hud_height);
     
@@ -25,21 +26,21 @@ function ui_init_terrain(mode) {
             // destroy
         }))
             .SetID("TERRAIN VIEWPORT"),
-        (new EmuTabGroup(hud_start_x, EMU_BASE, hud_width, hud_height - 32, 1, 32)).AddTabs(0, [
+        (new EmuTabGroup(hud_start_x, 20, hud_width, hud_height - 32, 1, 32)).AddTabs(0, [
             (new EmuTab("General")).AddContent([
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "[c_aqua]General Settings"),
-                (new EmuText(col1x, EMU_AUTO, col_width, 32, "Width"))
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "[c_aqua]General Settings"),
+                (new EmuText(col1x, EMU_AUTO, col_width, eh, "Width"))
                     .SetTextUpdate(function() { return "Width: " + string(Stuff.terrain.width); })
                     .SetID("LABEL_WIDTH"),
-                (new EmuText(col1x, EMU_AUTO, col_width, 32, "Height:"))
+                (new EmuText(col1x, EMU_AUTO, col_width, eh, "Height:"))
                     .SetTextUpdate(function() { return "Height: " + string(Stuff.terrain.height); })
                     .SetID("LABEL_HEIGHT"),
-                (new EmuCheckbox(col1x, EMU_AUTO, col_width, 32, "Orthographic view?", Settings.terrain.orthographic, function() {
+                (new EmuCheckbox(col1x, EMU_AUTO, col_width, eh, "Orthographic view?", Settings.terrain.orthographic, function() {
                     Settings.terrain.orthographic = self.value;
                 }))
                     .SetTooltip("View the world through an overhead camera."),
-                (new EmuButton(col1x, EMU_AUTO, col_width, 32, "Viewer Settings", function() {
-                    var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32, 720, "Terrain viewer settings");
+                (new EmuButton(col1x, EMU_AUTO, col_width, eh, "Viewer Settings", function() {
+                    var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32, 540, "Terrain viewer settings");
                     dialog.root = self;
                     dialog.active_shade = 0;
                     dialog.x = 848;
@@ -48,46 +49,47 @@ function ui_init_terrain(mode) {
                     var col1x = 32;
                     var col2x = 32 + 320 + 32;
                     var col_width = 320;
+                    var eh = 24;
                     
                     return dialog.AddContent([
                         #region column 1
-                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, 32, "Draw water?", Settings.terrain.view_water, function() {
+                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, eh, "Draw water?", Settings.terrain.view_water, function() {
                             Settings.terrain.view_water = self.value;
                         }))
                             .SetTooltip("Toggles the the water layer under the terrain."),
-                        new EmuText(col1x, EMU_AUTO, col_width, 32, "Water level:"),
-                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, -1, 1, true, Settings.terrain.water_level, function() {
+                        new EmuText(col1x, EMU_AUTO, col_width, eh, "Water level:"),
+                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, -1, 1, true, Settings.terrain.water_level, function() {
                             Settings.terrain.water_level = self.value;
                         })),
-                        new EmuText(col1x, EMU_AUTO, col_width, 32, "Wireframe alpha:"),
-                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, 0, 1, true, Settings.terrain.wireframe_alpha, function() {
+                        new EmuText(col1x, EMU_AUTO, col_width, eh, "Wireframe alpha:"),
+                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, 0, 1, true, Settings.terrain.wireframe_alpha, function() {
                             Settings.terrain.wireframe_alpha = self.value;
                         }))
                             .SetTooltip("Fade out the wireframes a bit if you think they're too disracting."),
-                        new EmuText(col1x, EMU_AUTO, col_width, 32, "Cursor alpha:"),
-                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, 0, 1, true, Settings.terrain.cursor_alpha, function() {
+                        new EmuText(col1x, EMU_AUTO, col_width, eh, "Cursor alpha:"),
+                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, 0, 1, true, Settings.terrain.cursor_alpha, function() {
                             Settings.terrain.cursor_alpha = self.value;
                         }))
                             .SetTooltip("Fade out the terrain cursor a bit if you think it's too disracting."),
-                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, 32, "Draw axes?", Settings.terrain.view_axes, function() {
+                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, eh, "Draw axes?", Settings.terrain.view_axes, function() {
                             Settings.terrain.view_axes = self.value;
                         }))
                             .SetTooltip("Toggles the the coordinate system axes."),
-                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, 32, "Draw skybox?", Settings.terrain.view_skybox, function() {
+                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, eh, "Draw skybox?", Settings.terrain.view_skybox, function() {
                             Settings.terrain.view_skybox = self.value;
                         }))
                             .SetTooltip("Toggles the the skybox. In the future I might add the ability to import your own."),
-                        new EmuText(col1x, EMU_AUTO, col_width, 32, "View distance:"),
-                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.view_distance_perspective_min, Settings.terrain.view_distance_perspective_max, true, Settings.terrain.view_distance, function() {
+                        new EmuText(col1x, EMU_AUTO, col_width, eh, "View distance:"),
+                        (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.view_distance_perspective_min, Settings.terrain.view_distance_perspective_max, true, Settings.terrain.view_distance, function() {
                             Settings.terrain.view_distance = self.value;
                         }))
                             .SetTooltip("The distance at which the terrain will switch to a lower level of detail. This can have a dramatic impact on performance."),
-                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, 32, "Hightlight level surfaces?", Settings.terrain.highlight_upwards_surfaces, function() {
+                        (new EmuCheckbox(col1x, EMU_AUTO, col_width, eh, "Hightlight level surfaces?", Settings.terrain.highlight_upwards_surfaces, function() {
                             Settings.terrain.highlight_upwards_surfaces = self.value;
                             self.GetSibling("UPRIGHT THRESHOLD").Refresh();
                         }))
                             .SetTooltip(""),
-                        (new EmuInput(col1x, EMU_AUTO, col_width, 32, "    Threshold:", Settings.terrain.highlight_upwards_angle, "Degrees", 4, E_InputTypes.REAL, function() {
+                        (new EmuInput(col1x, EMU_AUTO, col_width, eh, "    Threshold:", Settings.terrain.highlight_upwards_angle, "Degrees", 4, E_InputTypes.REAL, function() {
                             Settings.terrain.highlight_upwards_angle = real(self.value);
                         }))
                             .SetRefresh(function() {
@@ -97,35 +99,35 @@ function ui_init_terrain(mode) {
                             .SetID("UPRIGHT THRESHOLD"),
                         #endregion
                         #region column 2
-                        (new EmuRadioArray(col2x, EMU_BASE, 256, 32, "View data:", Settings.terrain.view_data, function() {
+                        (new EmuRadioArray(col2x, EMU_BASE, 256, eh, "View data:", Settings.terrain.view_data, function() {
                             Settings.terrain.view_data = self.value;
                         }))
                             .AddOptions(["Diffuse", "Position", "Normal", "Heightmap", "Barycentric", "UVs (Front)", "UVs (Back)", "UVs (Transition)"])
                             .SetTooltip("Not going to lie, I find world-space normals to be weirdly pretty."),
-                        new EmuText(col2x, EMU_AUTO, col_width, 32, "[c_aqua]Fog settings"),
-                        (new EmuCheckbox(col2x, EMU_AUTO, col_width, 32, "Draw fog?", Settings.terrain.fog_enabled, function() {
+                        new EmuText(col2x, EMU_AUTO, col_width, eh, "[c_aqua]Fog settings"),
+                        (new EmuCheckbox(col2x, EMU_AUTO, col_width, eh, "Draw fog?", Settings.terrain.fog_enabled, function() {
                             Settings.terrain.fog_enabled = self.value;
                         }))
                             .SetTooltip("Whether or not to draw fog over the terrain at great distances."),
-                        (new EmuInput(col2x, EMU_AUTO, col_width, 32, "Fog start:", string(Settings.terrain.fog_start), "0...32000", 5, E_InputTypes.REAL, function() {
+                        (new EmuInput(col2x, EMU_AUTO, col_width, eh, "Fog start:", string(Settings.terrain.fog_start), "0...32000", 5, E_InputTypes.REAL, function() {
                             Settings.terrain.fog_start = real(self.value);
                         }))
                             .SetID("FOG START")
                             .SetNext("FOG END").SetPrevious("FOG END")
                             .SetRealNumberBounds(0, 32000)
                             .SetTooltip("Distance at which the pixel fog begins."),
-                        (new EmuInput(col2x, EMU_AUTO, col_width, 32, "Fog end:", string(Settings.terrain.fog_end), "0...32000", 5, E_InputTypes.REAL, function() {
+                        (new EmuInput(col2x, EMU_AUTO, col_width, eh, "Fog end:", string(Settings.terrain.fog_end), "0...32000", 5, E_InputTypes.REAL, function() {
                             Settings.terrain.fog_end = real(self.value);
                         }))
                             .SetID("FOG END")
                             .SetNext("FOG START").SetPrevious("FOG START")
                             .SetRealNumberBounds(0, 32000)
                             .SetTooltip("Distance at which the pixel fog ends."),
-                        (new EmuColorPicker(col2x, EMU_AUTO, col_width, 32, "Fog color:", Settings.terrain.fog_color, function() {
+                        (new EmuColorPicker(col2x, EMU_AUTO, col_width, eh, "Fog color:", Settings.terrain.fog_color, function() {
                             Settings.terrain.fog_color = self.value;
                         }))
                             .SetTooltip("The color of the pixel fog."),
-                        (new EmuButton(col2x, EMU_AUTO, col_width, 32, "[c_aqua]Reset", function() {
+                        (new EmuButton(col2x, EMU_AUTO, col_width, eh, "[c_aqua]Reset", function() {
                             Settings.terrain.view_water = TERRAIN_DEF_VIEW_WATER;
                             Settings.terrain.view_water_min_alpha = TERRAIN_DEF_WATER_MIN_ALPHA;
                             Settings.terrain.view_water_max_alpha = TERRAIN_DEF_WATER_MAX_ALPHA;
@@ -159,10 +161,10 @@ function ui_init_terrain(mode) {
                     .AddDefaultCloseButton();
                 }))
                     .SetTooltip("A few settings for how the terrain is drawn."),
-                new EmuButton(col1x, EMU_AUTO, col_width, 32, "Brushes...", function() {
+                new EmuButton(col1x, EMU_AUTO, col_width, eh, "Brushes...", function() {
                     dialog_create_terrain_brush_manager();
                 }),
-                new EmuInput(col1x, EMU_AUTO, col_width, 32, "RNG seed:", "", "", 100, E_InputTypes.STRING, function() {
+                new EmuInput(col1x, EMU_AUTO, col_width, eh, "RNG seed:", "", "", 100, E_InputTypes.STRING, function() {
                     macaw_set_seed(self.value);
                 }),
                 (new EmuText(col1x, EMU_AUTO, col_width * 2, 512, "[c_aqua]Stats[]"))
@@ -227,65 +229,65 @@ function ui_init_terrain(mode) {
                     })
                         .SetAlignment(fa_left, fa_top),
                 #region i/o stuff
-                new EmuText(col2x, EMU_BASE, col_width, 32, "[c_aqua]Saving and Loading"),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "New Terrain", function() {
+                new EmuText(col2x, EMU_BASE, col_width, eh, "[c_aqua]Saving and Loading"),
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "New Terrain", function() {
                     momu_terrain_new();
                 }),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Save Terrain", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Save Terrain", function() {
                     momu_terrain_save();
                 }),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Load Terrain", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Load Terrain", function() {
                     momu_terrain_load();
                 }),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Export Terrain", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Export Terrain", function() {
                     momu_terrain_export();
                 }),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Export Heightmap", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Export Heightmap", function() {
                     momu_terrain_heightmap();
                 }),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Export Normal Map", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Export Normal Map", function() {
                     momu_terrain_normal_map();
                 }),
                 #endregion
             ]),
             (new EmuTab("Lighting")).AddContent([
-                (new EmuRenderSurface(col1x, EMU_AUTO, col_width, 32, function() {
+                (new EmuRenderSurface(col1x, EMU_AUTO, col_width, eh, function() {
                     draw_clear(EMU_COLOR_BACK);
                     draw_sprite_stretched(Stuff.terrain.gradient_images[Settings.terrain.gradient_image], 0, 0, 0, self.width, self.height);
                     draw_rectangle_colour(1, 1, self.width - 2, self.height - 2, c_black, c_black, c_black, c_black, true);
                 }, emu_null, emu_null, emu_null)),
-                (new EmuRadioArray(col1x, EMU_AUTO, col_width, 32, "Shading gradient:", Settings.terrain.gradient_image, function() {
+                (new EmuRadioArray(col1x, EMU_AUTO, col_width, eh, "Shading gradient:", Settings.terrain.gradient_image, function() {
                     Settings.terrain.gradient_image = self.value;
                 }))
                     .AddOptions(["Smooth", "Four color", "Eight color"])
                     .SetTooltip("The shading gradient. Useful for toon shading."),
-                (new EmuText(col1x, EMU_AUTO, col_width, 32, "Primary light angle: " + string(floor(Settings.terrain.light_primary_angle)) + "°"))
+                (new EmuText(col1x, EMU_AUTO, col_width, eh, "Primary light angle: " + string(floor(Settings.terrain.light_primary_angle)) + "°"))
                     .SetID("PRIMARY_LIGHT_ANGLE"),
-                new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, 0, 360, true, Settings.terrain.light_primary_angle, function() {
+                new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, 0, 360, true, Settings.terrain.light_primary_angle, function() {
                     Settings.terrain.light_primary_angle = self.value;
                     self.GetSibling("PRIMARY_LIGHT_ANGLE").text = "Primary light angle: " + string(floor(self.value)) + "°";
                 }),
-                (new EmuText(col1x, EMU_AUTO, col_width, 32, "Primary strength: " + string(floor(Settings.terrain.light_primary_strength * 100)) + "%"))
+                (new EmuText(col1x, EMU_AUTO, col_width, eh, "Primary strength: " + string(floor(Settings.terrain.light_primary_strength * 100)) + "%"))
                     .SetID("PRIMARY_LIGHT_STR"),
-                new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, 0, 1, true, Settings.terrain.light_primary_strength, function() {
+                new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, 0, 1, true, Settings.terrain.light_primary_strength, function() {
                     Settings.terrain.light_primary_strength = self.value;
                     self.GetSibling("PRIMARY_LIGHT_STR").text = "Primary strength: " + string(floor(self.value * 100)) + "%";
                 }),
-                (new EmuText(col1x, EMU_AUTO, col_width, 32, "Secondary light angle: " + string(floor(Settings.terrain.light_secondary_angle)) + "°"))
+                (new EmuText(col1x, EMU_AUTO, col_width, eh, "Secondary light angle: " + string(floor(Settings.terrain.light_secondary_angle)) + "°"))
                     .SetID("SECONDARY_LIGHT_ANGLE"),
-                new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, 0, 360, true, Settings.terrain.light_secondary_angle, function() {
+                new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, 0, 360, true, Settings.terrain.light_secondary_angle, function() {
                     Settings.terrain.light_secondary_angle = self.value;
                     self.GetSibling("SECONDARY_LIGHT_ANGLE").text = "Secondary light angle: " + string(floor(self.value)) + "°";
                 }),
-                (new EmuText(col1x, EMU_AUTO, col_width, 32, "Secondary strength: " + string(floor(Settings.terrain.light_secondary_strength * 100)) + "%"))
+                (new EmuText(col1x, EMU_AUTO, col_width, eh, "Secondary strength: " + string(floor(Settings.terrain.light_secondary_strength * 100)) + "%"))
                     .SetID("SECONDARY_LIGHT_STR"),
-                new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, 0, 1, true, Settings.terrain.light_secondary_strength, function() {
+                new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, 0, 1, true, Settings.terrain.light_secondary_strength, function() {
                     Settings.terrain.light_secondary_strength = self.value;
                     self.GetSibling("SECONDARY_LIGHT_STR").text = "Secondary strength: " + string(floor(self.value)) + "%";
                 }),
             ]),
             (new EmuTab("Deform")).AddContent([
-                new EmuButton(col1x, EMU_AUTO, col_width, 32, "Reset Height", function() {
+                new EmuButton(col1x, EMU_AUTO, col_width, eh, "Reset Height", function() {
                     var base_height = real(self.GetSibling("BASE_HEIGHT").value);
                     var dialog = emu_dialog_confirm(undefined, $"Would you like to reset the terrain's height to {base_height}?", function() {
                         Stuff.terrain.terrain.Flatten(self.root.base_height);
@@ -295,35 +297,35 @@ function ui_init_terrain(mode) {
                     dialog.y = 120;
                     dialog.base_height = base_height;
                 }),
-                (new EmuRadioArray(col1x, EMU_AUTO, col_width, 32, "Deformation mode:", Settings.terrain.submode, function() {
+                (new EmuRadioArray(col1x, EMU_AUTO, col_width, eh, "Deformation mode:", Settings.terrain.submode, function() {
                     Settings.terrain.submode = self.value;
                 }))
                     .AddOptions(["Raise/Lower", "Average", "Base Height"])
                     .SetTooltip("The method which you would like to use to mold the terrain."),
-                (new EmuInput(col1x, EMU_AUTO, col_width, 32, "Base height:", string(Settings.terrain.base_height), "Base height", 4, E_InputTypes.REAL, function() {
+                (new EmuInput(col1x, EMU_AUTO, col_width, eh, "Base height:", string(Settings.terrain.base_height), "Base height", 4, E_InputTypes.REAL, function() {
                     Settings.terrain.base_height = real(self.value);
                 }))
                     .SetID("BASE_HEIGHT")
                     .SetTooltip("The default height that you return to with the Zero brush."),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "Deformation rate:")
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "Deformation rate:")
                     .SetTextUpdate(function() {
                         return $"Deformation rate: {Settings.terrain.rate}";
                     }),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.rate_min, Settings.terrain.rate_max, true, power(Settings.terrain.rate, 1 / UI_SLIDER_EXPONENT), function() {
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.rate_min, Settings.terrain.rate_max, true, power(Settings.terrain.rate, 1 / UI_SLIDER_EXPONENT), function() {
                     Settings.terrain.rate = round(min(400, power(self.value, UI_SLIDER_EXPONENT)));
                 }))
                     .SetID("DEFORMATION RATE")
                     .SetTooltip("A smaller rate will give you more precision, and a larger rate will make the deformation more dramatic."),
-                (new EmuButton(col1x, EMU_AUTO, col_width, 32, "Mutate", function() {
+                (new EmuButton(col1x, EMU_AUTO, col_width, eh, "Mutate", function() {
                     dialog_terrain_mutate();
                 }))
                     .SetTooltip("Add or subtract a random amount to the terrain. You can select a sprite to use as a mutation template, sort of like a heightmap."),
-                (new EmuInput(col1x, EMU_AUTO, col_width, 32, "Scale:", string(Settings.terrain.global_scale), "Global scale", 4, E_InputTypes.REAL, function() {
+                (new EmuInput(col1x, EMU_AUTO, col_width, eh, "Scale:", string(Settings.terrain.global_scale), "Global scale", 4, E_InputTypes.REAL, function() {
                     Settings.terrain.global_scale = real(self.value);
                 }))
                     .SetID("SCALE_INPUT")
                     .SetTooltip("Scale every vertex up or down."),
-                (new EmuButton(col1x, EMU_AUTO, col_width, 32, "Apply global scale", function() {
+                (new EmuButton(col1x, EMU_AUTO, col_width, eh, "Apply global scale", function() {
                     var dialog = emu_dialog_confirm(self, "Apply the global scale?", function() {
                         debug_timer_start();
                         Stuff.terrain.ApplyScale(Settings.terrain.global_scale);
@@ -335,17 +337,17 @@ function ui_init_terrain(mode) {
                     dialog.x = 920;
                     dialog.y = 120;
                 })),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "Brush radius:")
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "Brush radius:")
                     .SetTextUpdate(function() {
                         return $"Brush radius: {Settings.terrain.radius}";
                     }),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.brush_min, Settings.terrain.brush_max, true, power(Settings.terrain.radius, 1 / UI_SLIDER_EXPONENT), function() {
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.brush_min, Settings.terrain.brush_max, true, power(Settings.terrain.radius, 1 / UI_SLIDER_EXPONENT), function() {
                     Settings.terrain.radius = floor(power(self.value, UI_SLIDER_EXPONENT));
                 }))
                     .SetIntegersOnly(true)
                     .SetID("BRUSH RADIUS")
                     .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
-                (new EmuList(col2x, EMU_BASE, col_width, 32, "Brush:", 32, 15, function() {
+                (new EmuList(col2x, EMU_BASE, col_width, eh, "Brush:", eh, 15, function() {
                     var selection = self.GetSelection();
                     if (selection + 1) {
                         Settings.terrain.brush_index = selection;
@@ -358,7 +360,7 @@ function ui_init_terrain(mode) {
                     .SetList(Stuff.terrain.brush_sprites)
                     .Select(Settings.terrain.brush_index)
                     .SetID("SPRITE_LIST"),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Brushes...", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Brushes...", function() {
                     dialog_create_terrain_brush_manager();
                 }),
                 (new EmuButtonImage(col2x, EMU_AUTO, col_width, col_width, Stuff.terrain.brush_sprites[Settings.terrain.brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_BRUSH, c_white, 1, true, emu_null))
@@ -372,13 +374,13 @@ function ui_init_terrain(mode) {
                 Settings.terrain.mode = TerrainModes.Z;
             }),
             (new EmuTab("Texture")).AddContent([
-                new EmuButton(col1x, EMU_AUTO, 144, 32, "Export Texture", function() {
+                new EmuButton(col1x, EMU_AUTO, 144, eh, "Export Texture", function() {
                     var filename = get_save_filename_image("texture.png");
                     if (filename != "") {
                         sprite_save(Stuff.terrain.texture_image, 0, filename);
                     }
                 }),
-                new EmuButton(col1x + 144, EMU_INLINE, 144, 32, "Import Texture", function() {
+                new EmuButton(col1x + 144, EMU_INLINE, 144, eh, "Import Texture", function() {
                     var filename = get_open_filename_image();
                     if (file_exists(filename)) {
                         var old_sprite = Stuff.terrain.texture_image;
@@ -399,7 +401,7 @@ function ui_init_terrain(mode) {
                         }
                     }
                 }),
-                new EmuButton(col1x + 288, EMU_INLINE, 144, 32, "Set default texture", function() {
+                new EmuButton(col1x + 288, EMU_INLINE, 144, eh, "Set default texture", function() {
                     emu_dialog_confirm(self, "Would you like to reset the terrain texture? This will reset the texture of the entire terrain!", function() {
                         sprite_delete(Stuff.terrain.texture_image);
                         Stuff.terrain.texture_image = sprite_add(PATH_GRAPHICS + DEFAULT_TILESET, 0, false, false, 0, 0);
@@ -472,8 +474,8 @@ function ui_init_terrain(mode) {
                     self.minicam = new DragoMinicam(self.width / 2, self.height / 2, self.width, self.height);
                 }, null))
                     .SetID("TEXTURE_PICKER"),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "[c_aqua]Clear"),
-                (new EmuButton(col1x, EMU_AUTO, col_width / 2, 32, "Front", function() {
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "[c_aqua]Clear"),
+                (new EmuButton(col1x, EMU_AUTO, col_width / 2, eh, "Front", function() {
                     var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain (front side) to this texture tile?", function() {
                         // this is not the nicest code, but we have to only
                         // clear two color channels and not all four, so
@@ -499,7 +501,7 @@ function ui_init_terrain(mode) {
                     dialog.y = 120;
                 }))
                     .SetID("CLEAR_TEXTURE_BUTTON FRONT"),
-                (new EmuButton(col1x + col_width / 2, EMU_INLINE, col_width / 2, 32, "Back", function() {
+                (new EmuButton(col1x + col_width / 2, EMU_INLINE, col_width / 2, eh, "Back", function() {
                     var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain (back side) to this texture tile?", function() {
                         // this is not the nicest code, but we have to only
                         // clear two color channels and not all four, so
@@ -525,11 +527,11 @@ function ui_init_terrain(mode) {
                     dialog.y = 120;
                 }))
                     .SetID("CLEAR_TEXTURE_BUTTON BACK"),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width / 2, 32, 12, 0, 10, true, 1, null))
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width / 2, eh, 12, 0, 10, true, 1, null))
                     .SetIntegersOnly(true)
                     .SetID("CLEAR TEXTURE VALUE")
                     .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
-                (new EmuButton(col1x + col_width / 2, EMU_INLINE, col_width / 2, 32, "Transition", function() {
+                (new EmuButton(col1x + col_width / 2, EMU_INLINE, col_width / 2, eh, "Transition", function() {
                     var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain the given transition value?", function() {
                         // this is not the nicest code, but we have to only
                         // clear two color channels and not all four, so
@@ -553,39 +555,39 @@ function ui_init_terrain(mode) {
                     dialog.y = 120;
                 }))
                     .SetID("CLEAR_TEXTURE_BUTTON TRANSITION"),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "[c_aqua]Painting"),
-                (new EmuInput(col1x, EMU_AUTO, col_width, 32, "Tile size:", Settings.terrain.tile_brush_size, string(Settings.terrain.tile_brush_size_min) + "..." + string(Settings.terrain.tile_brush_size_max), 3, E_InputTypes.INT, function() {
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "[c_aqua]Painting"),
+                (new EmuInput(col1x, EMU_AUTO, col_width, eh, "Tile size:", Settings.terrain.tile_brush_size, string(Settings.terrain.tile_brush_size_min) + "..." + string(Settings.terrain.tile_brush_size_max), 3, E_InputTypes.INT, function() {
                     Settings.terrain.tile_brush_size = real(self.value);
                 }))
                     .SetRealNumberBounds(Settings.terrain.tile_brush_size_min, Settings.terrain.tile_brush_size_max)
                     .SetTooltip("Default is 16 px tile resolution. 32 and 64 are also common.")
                     .SetID("TEXTURE_RESOLUTION"),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "Brush radius:")
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "Brush radius:")
                     .SetTextUpdate(function() {
                         return $"Brush radius: {Settings.terrain.tile_brush_radius}";
                     }),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.tile_brush_min, Settings.terrain.tile_brush_max, true, power(Settings.terrain.tile_brush_radius, 1 / UI_SLIDER_EXPONENT), function() {
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.tile_brush_min, Settings.terrain.tile_brush_max, true, power(Settings.terrain.tile_brush_radius, 1 / UI_SLIDER_EXPONENT), function() {
                     Settings.terrain.tile_brush_radius = floor(power(self.value, UI_SLIDER_EXPONENT));
                 }))
                     .SetIntegersOnly(true)
                     .SetID("BRUSH RADIUS")
                     .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "Front/back transition strength:")
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "Front/back transition strength:")
                     .SetTextUpdate(function() {
                         return $"Front/back transition strength: {Settings.terrain.tile_brush_strength}";
                     }),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.tile_brush_strength_min, Settings.terrain.tile_brush_strength_max, true, Settings.terrain.paint_strength, function() {
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.tile_brush_strength_min, Settings.terrain.tile_brush_strength_max, true, Settings.terrain.paint_strength, function() {
                     Settings.terrain.tile_brush_strength = self.value;
                 }))
                     .SetID("PAINT STRENGTH")
                     .SetTooltip("A lower strength value will cause the color to blend with the existing color, and a greater one will cause it to replace the existing color."),
-                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope min:", Settings.terrain.tile_brush_slope_min, "in degrees", 4, E_InputTypes.REAL, function() {
+                new EmuInput(col1x, EMU_AUTO, col_width, eh, "Slope min:", Settings.terrain.tile_brush_slope_min, "in degrees", 4, E_InputTypes.REAL, function() {
                     Settings.terrain.tile_brush_slope_min = real(self.value);
                 }),
-                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope max:", Settings.terrain.tile_brush_slope_max, "in degrees", 4, E_InputTypes.REAL, function() {
+                new EmuInput(col1x, EMU_AUTO, col_width, eh, "Slope max:", Settings.terrain.tile_brush_slope_max, "in degrees", 4, E_InputTypes.REAL, function() {
                     Settings.terrain.tile_brush_slope_max = real(self.value);
                 }),
-                (new EmuList(col2x, col_width * 1.2 + 80, col_width, 32, "Brush:", 32, 8, function() {
+                (new EmuList(col2x, col_width * 1.2 + 80, col_width, eh, "Brush:", eh, 8, function() {
                     var selection = self.GetSelection();
                     if (selection + 1) {
                         Settings.terrain.tile_brush_index = selection;
@@ -596,27 +598,27 @@ function ui_init_terrain(mode) {
                     .SetList(Stuff.terrain.brush_sprites)
                     .Select(Settings.terrain.tile_brush_index)
                     .SetID("SPRITE_LIST"),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Brushes...", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Brushes...", function() {
                     dialog_create_terrain_brush_manager();
                 }),
             ]).SetOnClick(function() {
                 Settings.terrain.mode = TerrainModes.TEXTURE;
             }),
             (new EmuTab("Painting")).AddContent([
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "Paint strength:")
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "Paint strength:")
                     .SetTextUpdate(function() {
                         return $"Paint strength: {self.GetSibling("PAINT STRENGTH").value}";
                     }),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.paint_strength_min, Settings.terrain.paint_strength_max, true, Settings.terrain.paint_strength, function() {
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.paint_strength_min, Settings.terrain.paint_strength_max, true, Settings.terrain.paint_strength, function() {
                     Settings.terrain.paint_strength = self.value;
                 }))
                     .SetID("PAINT STRENGTH")
                     .SetTooltip("A lower strength value will cause the color to blend with the existing color, and a greater one will cause it to replace the existing color."),
-                (new EmuColorPicker(col1x, EMU_AUTO, col_width, 32, "Color:", Settings.terrain.paint_color, function() {
+                (new EmuColorPicker(col1x, EMU_AUTO, col_width, eh, "Color:", Settings.terrain.paint_color, function() {
                     Settings.terrain.paint_color = self.value;
                 }))
                     .SetTooltip("I really hope you enjoy this color picker because it was probably my favorite UI element to work on."),
-                new EmuButton(col1x, EMU_AUTO, col_width, 32, "Clear color", function() {
+                new EmuButton(col1x, EMU_AUTO, col_width, eh, "Clear color", function() {
                     var dialog = emu_dialog_confirm(undefined, "Would you like to clear the entire terrain to this color?", function() {
                         Stuff.terrain.terrain.color.Clear(Settings.terrain.paint_color);
                         self.root.Dispose();
@@ -624,23 +626,23 @@ function ui_init_terrain(mode) {
                     dialog.x = 920;
                     dialog.y = 120;
                 }),
-                new EmuText(col1x, EMU_AUTO, col_width, 32, "Brush radius:")
+                new EmuText(col1x, EMU_AUTO, col_width, eh, "Brush radius:")
                     .SetTextUpdate(function() {
                         return $"Brush radius: {Settings.terrain.paint_brush_radius}";
                     }),
-                (new EmuProgressBar(col1x, EMU_AUTO, col_width, 32, 12, Settings.terrain.paint_brush_min, Settings.terrain.paint_brush_max, true, power(Settings.terrain.paint_brush_radius, 1 / UI_SLIDER_EXPONENT), function() {
+                (new EmuProgressBar(col1x, EMU_AUTO, col_width, eh, 12, Settings.terrain.paint_brush_min, Settings.terrain.paint_brush_max, true, power(Settings.terrain.paint_brush_radius, 1 / UI_SLIDER_EXPONENT), function() {
                     Settings.terrain.paint_brush_radius = floor(power(self.value, UI_SLIDER_EXPONENT));
                 }))
                     .SetIntegersOnly(true)
                     .SetID("BRUSH RADIUS")
                     .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
-                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope min:", Settings.terrain.paint_slope_min, "in degrees", 4, E_InputTypes.REAL, function() {
+                new EmuInput(col1x, EMU_AUTO, col_width, eh, "Slope min:", Settings.terrain.paint_slope_min, "in degrees", 4, E_InputTypes.REAL, function() {
                     Settings.terrain.paint_slope_min = real(self.value);
                 }),
-                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope max:", Settings.terrain.paint_slope_max, "in degrees", 4, E_InputTypes.REAL, function() {
+                new EmuInput(col1x, EMU_AUTO, col_width, eh, "Slope max:", Settings.terrain.paint_slope_max, "in degrees", 4, E_InputTypes.REAL, function() {
                     Settings.terrain.paint_slope_max = real(self.value);
                 }),
-                new EmuButton(col1x, EMU_AUTO, col_width, 32, "Export canvas", function() {
+                new EmuButton(col1x, EMU_AUTO, col_width, eh, "Export canvas", function() {
                     var filename = get_save_filename_image("canvas.png");
                     if (filename != "") {
                         var alphaish_sprite = Stuff.terrain.terrain.color.GetSprite();
@@ -650,7 +652,7 @@ function ui_init_terrain(mode) {
                         sprite_delete(actual_sprite);
                     }
                 }),
-                new EmuButton(col1x, EMU_AUTO, col_width, 32, "Import canvas", function() {
+                new EmuButton(col1x, EMU_AUTO, col_width, eh, "Import canvas", function() {
                     var filename = get_open_filename_image();
                     var canvas = Stuff.terrain.terrain.color;
                     
@@ -680,7 +682,7 @@ function ui_init_terrain(mode) {
                         }
                     }
                 }),
-                (new EmuList(col2x, EMU_BASE, col_width, 32, "Paintbrush:", 32, 15, function() {
+                (new EmuList(col2x, EMU_BASE, col_width, eh, "Paintbrush:", eh, 15, function() {
                     var selection = self.GetSelection();
                     if (selection + 1) {
                         Settings.terrain.paint_brush_index = selection;
@@ -693,7 +695,7 @@ function ui_init_terrain(mode) {
                     .SetList(Stuff.terrain.brush_sprites)
                     .SetEntryTypes(E_ListEntryTypes.STRUCTS)
                     .Select(Settings.terrain.paint_brush_index),
-                new EmuButton(col2x, EMU_AUTO, col_width, 32, "Brushes...", function() {
+                new EmuButton(col2x, EMU_AUTO, col_width, eh, "Brushes...", function() {
                     dialog_create_terrain_brush_manager();
                 }),
                 (new EmuButtonImage(col2x, EMU_AUTO, col_width, col_width, Stuff.terrain.brush_sprites[Settings.terrain.brush_index].sprite, TERRAIN_GEN_SPRITE_INDEX_BRUSH, c_white, 1, true, emu_null))

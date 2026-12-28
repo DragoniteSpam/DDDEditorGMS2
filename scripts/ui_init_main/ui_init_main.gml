@@ -6,10 +6,10 @@ function ui_init_main(mode) {
     var col1x = 16;
     var col2x = hud_width / 2 + 16;
     var element_width = hud_width / 2 - 32;
-    var element_height = 32;
+    var element_height = 24;
     
     var container = new EmuCore(0, 0, hud_width, hud_height);
-    var tab_group = new EmuTabGroup(hud_start_x, EMU_BASE, hud_width, hud_height, 3, element_height - 4);
+    var tab_group = new EmuTabGroup(hud_start_x, 16, hud_width, hud_height, 3, element_height - 4);
     
     var f_map_open = function() {
         var index = self.GetSibling("MAP LIST").GetSelection();
@@ -187,7 +187,7 @@ function ui_init_main(mode) {
                 
                 var col1 = 32;
                 var element_width = 320;
-                var element_height = 32;
+                var element_height = 24;
                 
                 dialog.AddContent([
                     (new EmuInput(col1, EMU_AUTO, element_width, element_height, "Name:", "Map " + string(array_length(Game.maps) + 1), "The name of the map", VISIBLE_NAME_LENGTH, E_InputTypes.STRING, function() { }))
@@ -443,7 +443,7 @@ function ui_init_main(mode) {
                 var col1x = 32;
                 var col2x = dialog.width / 2;
                 var element_width = dialog.height / 2 - 64;
-                var element_height = 32;
+                var element_height = 24;
                 
                 // i have no idea why gamemaker doesnt like this all of the sudden
                 var df_state = map_selection_like_property(selection, "direction_fix") ? ds_list_find_value(selection, 0).direction_fix : 2;

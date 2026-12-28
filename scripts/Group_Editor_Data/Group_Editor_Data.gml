@@ -33,7 +33,7 @@ function EditorModeData() : EditorModeBase() constructor {
             var col_height = room_height - 32 - (DEBUG ? 64 : 0);
             var col_index = 0;
             var element_width = col_width - spacing * 2;
-            var element_height = 32;
+            var element_height = 24;
             
             var column = new EmuCore(col_width * col_index++, 0, col_width, col_height);
             container.AddContent(column);
@@ -116,7 +116,7 @@ function EditorModeData() : EditorModeBase() constructor {
                                 dialog.index = self.key;
     
                                 var element_width = 320;
-                                var element_height = 32;
+                                var element_height = 24;
     
                                 var col1 = 32;
                                 var col2 = 32 + 320 + 32;

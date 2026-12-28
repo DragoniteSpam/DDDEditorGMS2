@@ -1,7 +1,7 @@
 function dialog_create_mesh_other_settings(list, selection) {
     var ew = 256;
-    var eh = 32;
-    var spacing = 32;
+    var eh = 24;
+    var spacing = 24;
     var c1 = spacing;
     var c2 = c1 + ew + spacing;
     

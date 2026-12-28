@@ -2,7 +2,7 @@ function emu_dialog_generic_variables(list) {
     var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32 + 320 + 32, 672, "Data Values");
     dialog.list = list;
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     
     var col1 = 32;
     var col2 = 32 + 320 + 32;

@@ -7,7 +7,7 @@ function ui_init_mesh(mode) {
     var col4x = hud_width * 3 + 16;
     var element_width = hud_width - 32;
     var element_width_short = 180;
-    var element_height = 32;
+    var element_height = 24;
     
     var container = new EmuCore(0, 16, hud_width, hud_height);
     

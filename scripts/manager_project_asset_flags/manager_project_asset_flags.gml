@@ -2,7 +2,7 @@ function dialog_create_settings_data_asset_files() {
     var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32, 752, "Data and Asset Files");
     dialog.execute_on_select = true;
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     
     var col1 = 32;
     var col2 = 32 + 320 + 32;

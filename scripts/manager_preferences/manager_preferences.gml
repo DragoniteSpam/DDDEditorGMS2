@@ -2,9 +2,9 @@ function dialog_create_preferences() {
     var c1x = 32;
     var c2x = 392;
     var ew = 292;
-    var eh = 32;
+    var eh = 24;
     
-    var dialog = new EmuDialog(720, 672, "Preferences");
+    var dialog = new EmuDialog(720, 540, "Preferences");
     dialog.contents_interactive = true;
     
     dialog.AddContent([

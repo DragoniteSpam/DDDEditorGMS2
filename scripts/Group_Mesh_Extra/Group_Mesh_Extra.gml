@@ -75,7 +75,7 @@ function mesh_combine_all(meshes_array) {
     var c2x = 416;
     
     var ew = 320;
-    var eh = 32;
+    var eh = 24;
     
     var dialog = new EmuDialog(dw, dh, "Combine all selected meshes");
     dialog.active_shade = 0;

@@ -43,7 +43,7 @@ function EmuCore(x, y, w, h) constructor {
     
     self._next = noone;
     self._previous = noone;
-    self._element_spacing_y = 16;
+    self._element_spacing_y = 8;
     self._element_spacing_x = 32;
     self._ref_name = "";
     

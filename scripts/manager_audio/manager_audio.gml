@@ -3,7 +3,7 @@ function dialog_create_manager_audio() {
     dialog.audio_prefix = PREFIX_AUDIO_BGM;
     dialog.audio_list = Game.audio.bgm;
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     
     var col1 = 32;
     var col2 = 384;

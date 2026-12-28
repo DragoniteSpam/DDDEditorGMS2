@@ -2,7 +2,7 @@ function dialog_create_settings_data() {
     var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32 + 320 + 32, 720, "Global Game Settings");
     dialog.contents_interactive = true;
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     
     var col1 = 32;
     var col2 = 32 + 320 + 32;
@@ -65,7 +65,7 @@ function dialog_create_settings_data() {
         (new EmuButton(col1, EMU_AUTO, element_width, element_height, "Global Variables", function() {
             var dialog = new EmuDialog(32 + 320 + 32, 704, "Data settings: Global Variables");
             var element_width = 320;
-            var element_height = 32;
+            var element_height = 24;
             
             var col1 = 32;
             
@@ -130,7 +130,7 @@ function dialog_create_settings_data() {
         (new EmuButton(col2, EMU_INLINE, element_width, element_height, "Global Switches", function() {
             var dialog = new EmuDialog(32 + 320 + 32, 704, "Data settings: Global Switches");
             var element_width = 320;
-            var element_height = 32;
+            var element_height = 24;
             
             var col1 = 32;
             
@@ -298,7 +298,7 @@ function dialog_create_settings_data() {
         (new EmuButton(col2, EMU_INLINE, element_width, element_height, "Project Defaults", function() {
             var dialog = new EmuDialog(32 + 480 + 32, 320, "Project Defaults");
             var element_width = 480;
-            var element_height = 32;
+            var element_height = 24;
     
             var col1 = 32;
     

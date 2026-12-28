@@ -5,7 +5,7 @@ function dialog_create_map_advanced() {
     dialog.map = map;
     dialog.original_water_level = map.water_level;
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     var indent = 32;
     
     var col1 = 32;
@@ -62,7 +62,7 @@ function dialog_create_map_advanced() {
             // can't (read: won't) generalize it
             var dialog = new EmuDialog(32 + 320 + 32 + 320 + 32, 640, "Default Lights");
             var element_width = 320;
-            var element_height = 32;
+            var element_height = 24;
             
             var col1 = 32;
             var col2 = 32 + 320 + 32;
@@ -218,7 +218,7 @@ function dialog_create_map_terrain() {
     dialog.map = map;
     
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     
     var col1 = 32;
     var col2 = 32 + 320 + 32;
@@ -751,7 +751,7 @@ function dialog_create_map_terrain() {
                     dialog.choice = choice;
                     
                     var element_width = 320;
-                    var element_height = 32;
+                    var element_height = 24;
                     
                     var col1 = 32;
                     var col2 = 32 + 320 + 32;

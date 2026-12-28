@@ -13,7 +13,7 @@ function dialog_create_mesh_submesh(mesh) {
     dialog.active_shade = 0;
     
     var element_width = 320;
-    var element_height = 32;
+    var element_height = 24;
     var col1 = 32;
     var col2 = 32 + 320 + 32;
     var col3 = 32 + 320 + 32 + 320 + 32;

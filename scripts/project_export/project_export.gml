@@ -122,7 +122,7 @@ function project_export() {
                 dialog.function_export = fn_export;
                 dialog.contents_interactive = true;
                 var element_width = dialog.width - 64;
-                var element_height = 32;
+                var element_height = 24;
                 
                 return dialog.AddContent([
                     new EmuText(32, EMU_AUTO, element_width, 64, "Found " + string(untranslated) + " untranslated strings. Would you like to export the data without the text or export with the default strings? (Exporting as-is is probably fine as long as you remember to do this later.)"),

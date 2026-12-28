@@ -3,14 +3,14 @@ function dialog_create_project_list() {
     
     if (n_projects == 0) return;
     
-    var dialog = new EmuDialog(640, 512, "Projects");
+    var dialog = new EmuDialog(640, 400, "Projects");
     dialog.flags |= DialogFlags.NO_CLOSE_BUTTON;
     dialog.contents_interactive = true;
     
     var col1x = 32;
     var col2x = dialog.width / 2 + 32;
     var element_width = 256;
-    var element_height = 32;
+    var element_height = 24;
     
     #region metadata
     
