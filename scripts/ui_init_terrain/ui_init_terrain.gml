@@ -378,7 +378,7 @@ function ui_init_terrain(mode) {
                         sprite_save(Stuff.terrain.texture_image, 0, filename);
                     }
                 }),
-                new EmuButton(col1x + 144 + 16, EMU_INLINE, 144, 32, "Import Texture", function() {
+                new EmuButton(col1x + 144, EMU_INLINE, 144, 32, "Import Texture", function() {
                     var filename = get_open_filename_image();
                     if (file_exists(filename)) {
                         var old_sprite = Stuff.terrain.texture_image;
@@ -399,7 +399,7 @@ function ui_init_terrain(mode) {
                         }
                     }
                 }),
-                new EmuButton(col1x + 288 + 32, EMU_INLINE, 144, 32, "Set default texture", function() {
+                new EmuButton(col1x + 288, EMU_INLINE, 144, 32, "Set default texture", function() {
                     emu_dialog_confirm(self, "Would you like to reset the terrain texture? This will reset the texture of the entire terrain!", function() {
                         sprite_delete(Stuff.terrain.texture_image);
                         Stuff.terrain.texture_image = sprite_add(PATH_GRAPHICS + DEFAULT_TILESET, 0, false, false, 0, 0);
@@ -417,7 +417,7 @@ function ui_init_terrain(mode) {
                         self.root.Dispose();
                     });
                 }),
-                (new EmuRenderSurface(col1x, EMU_AUTO, col_width * 2, col_width * 1.5, function(mx, my) {
+                (new EmuRenderSurface(col1x, EMU_AUTO, col_width * 2, col_width * 1.25, function(mx, my) {
                     self.minicam.Apply();
                     
                     draw_sprite_tiled(spr_emu_checker, 0, 0, 0);
@@ -579,7 +579,13 @@ function ui_init_terrain(mode) {
                 }))
                     .SetID("PAINT STRENGTH")
                     .SetTooltip("A lower strength value will cause the color to blend with the existing color, and a greater one will cause it to replace the existing color."),
-                (new EmuList(col2x, col_width * 1.5 + 80, col_width, 32, "Brush:", 32, 8, function() {
+                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope min:", Settings.terrain.tile_brush_slope_min, "in degrees", 4, E_InputTypes.REAL, function() {
+                    Settings.terrain.tile_brush_slope_min = real(self.value);
+                }),
+                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope max:", Settings.terrain.tile_brush_slope_max, "in degrees", 4, E_InputTypes.REAL, function() {
+                    Settings.terrain.tile_brush_slope_max = real(self.value);
+                }),
+                (new EmuList(col2x, col_width * 1.2 + 80, col_width, 32, "Brush:", 32, 8, function() {
                     var selection = self.GetSelection();
                     if (selection + 1) {
                         Settings.terrain.tile_brush_index = selection;

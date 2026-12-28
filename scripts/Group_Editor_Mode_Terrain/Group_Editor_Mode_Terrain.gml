@@ -308,6 +308,8 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     Settings.terrain.tile_brush_strength = Settings.terrain[$ "tile_brush_strength"] ?? TERRAIN_DEF_TEX_BRUSH_STRENGTH;
     Settings.terrain.tile_brush_strength_min = TERRAIN_DEF_TEX_BRUSH_STRENGTH_MIN;
     Settings.terrain.tile_brush_strength_max = TERRAIN_DEF_TEX_BRUSH_STRENGTH_MAX;
+    Settings.terrain.tile_brush_slope_min = TERRAIN_DEF_TEX_BRUSH_SLOPE_MIN;
+    Settings.terrain.tile_brush_slope_max = TERRAIN_DEF_TEX_BRUSH_SLOPE_MAX;
     // paint settings
     Settings.terrain.paint_brush_min = TERRAIN_DEF_PAINT_BRUSH_MIN;
     Settings.terrain.paint_brush_max = TERRAIN_DEF_PAINT_BRUSH_MAX;

@@ -83,6 +83,8 @@
 #macro TERRAIN_DEF_TEX_BRUSH_STRENGTH               30
 #macro TERRAIN_DEF_TEX_BRUSH_STRENGTH_MIN           5
 #macro TERRAIN_DEF_TEX_BRUSH_STRENGTH_MAX           20
+#macro TERRAIN_DEF_TEX_BRUSH_SLOPE_MIN              0
+#macro TERRAIN_DEF_TEX_BRUSH_SLOPE_MAX              100
 
 #macro TERRAIN_DEF_PAINT_BRUSH_MIN                  power(1, 1 / UI_SLIDER_EXPONENT)       // scale = x^1.5
 #macro TERRAIN_DEF_PAINT_BRUSH_MAX                  power(1000, 1 / UI_SLIDER_EXPONENT)
