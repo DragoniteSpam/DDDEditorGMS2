@@ -231,7 +231,7 @@ function EmuList(x, y, w, h, text, element_height, content_slots, callback) : Em
         var y1 = y + base_y;
         var x2 = x1 + width;
         var y2 = y1 + height;
-        var y3 = y2 + slots * height;
+        var y3 = y2 + slots * element_height;
         var ww = x2 - x1;
         var hh = y3 - y2;
         var tx = getTextX(x1);
@@ -293,8 +293,8 @@ function EmuList(x, y, w, h, text, element_height, content_slots, callback) : Em
         } else {
             for (var i = 0; i < min(n, slots); i++) {
                 var current_index = i + _index;
-                var ya = y2 + height * i;
-                var yb = ya + height;
+                var ya = y2 + element_height * i;
+                var yb = ya + element_height;
                 var tya = mean(ya, yb);
                 
                 if (GetInteractive()) {
@@ -337,7 +337,7 @@ function EmuList(x, y, w, h, text, element_height, content_slots, callback) : Em
         var move_direction = 0;
         
         if (getMouseHover(lx1, ly1, lx2, ly2)) {
-            var mn = min(((mouse_y - ly1) div height) + _index, n - 1);
+            var mn = min(((mouse_y - ly1) div element_height) + _index, n - 1);
             if (getMouseMiddleReleased(lx1, ly1, lx2, ly2)) {
                 callback_middle(mn);
             } else if (getMouseDouble(lx1, ly1, lx2, ly2)) {
