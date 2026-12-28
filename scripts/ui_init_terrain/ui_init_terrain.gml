@@ -634,6 +634,12 @@ function ui_init_terrain(mode) {
                     .SetIntegersOnly(true)
                     .SetID("BRUSH RADIUS")
                     .SetTooltip("A larger brush will allow you to edit more terrain at once, and a smaller one will give you more precision."),
+                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope min:", Settings.terrain.paint_slope_min, "in degrees", 4, E_InputTypes.REAL, function() {
+                    Settings.terrain.paint_slope_min = real(self.value);
+                }),
+                new EmuInput(col1x, EMU_AUTO, col_width, 32, "Slope max:", Settings.terrain.paint_slope_max, "in degrees", 4, E_InputTypes.REAL, function() {
+                    Settings.terrain.paint_slope_max = real(self.value);
+                }),
                 new EmuButton(col1x, EMU_AUTO, col_width, 32, "Export canvas", function() {
                     var filename = get_save_filename_image("canvas.png");
                     if (filename != "") {

@@ -94,3 +94,5 @@
 #macro TERRAIN_DEF_PAINT_BRUSH_INDEX                7
 #macro TERRAIN_DEF_PAINT_COLOR                      0xffffffff
 #macro TERRAIN_DEF_PAINT_STREINGTH                  0.05
+#macro TERRAIN_DEF_PAINT_SLOPE_MIN              0
+#macro TERRAIN_DEF_PAINT_SLOPE_MAX              100

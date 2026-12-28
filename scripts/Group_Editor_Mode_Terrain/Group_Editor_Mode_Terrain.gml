@@ -319,6 +319,8 @@ function EditorModeTerrain() : EditorModeBase() constructor {
     Settings.terrain.paint_brush_index = clamp(Settings.terrain[$ "paint_brush_index"] ?? TERRAIN_DEF_PAINT_BRUSH_INDEX, 0, array_length(self.brush_sprites) - 1);
     Settings.terrain.paint_color = Settings.terrain[$ "paint_color"] ?? TERRAIN_DEF_PAINT_COLOR;
     Settings.terrain.paint_strength = Settings.terrain[$ "paint_strength"] ?? TERRAIN_DEF_PAINT_STREINGTH;
+    Settings.terrain.paint_slope_min = TERRAIN_DEF_TEX_BRUSH_SLOPE_MIN;
+    Settings.terrain.paint_slope_max = TERRAIN_DEF_TEX_BRUSH_SLOPE_MAX;
     #endregion
     
     self.texture_image = file_exists(FILE_TERRAIN_TEXTURE) ? sprite_add(FILE_TERRAIN_TEXTURE, 0, false, false, 0, 0) : sprite_add(PATH_GRAPHICS + DEFAULT_TILESET, 0, false, false, 0, 0);
